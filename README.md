@@ -28,5 +28,5 @@ AI は頼まれるまで模範解答を書かない。
 ## そのほか
 
 - 技術そのもの（Redis・PostgreSQL の仕組みなど）の解説は concepts リポジトリの `knowledge/` にある
-- 発表資料（pptx）は頼んだときだけ、題材フォルダの `deliverables/` に作る
+- 発表資料（pptx）は頼んだときだけ、題材フォルダの `deliverables/` に作る。重いので Git 管理しない（`.gitignore`）
 - `just lint` で置き方の規約を検査する。`just mermaid` で Mermaid 図を検査する

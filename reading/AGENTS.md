@@ -18,12 +18,13 @@ reading/
         │   └── NN-{名前}.md
         ├── QA.md                # 質問と回答
         ├── img/                 # 挿絵（imagegen-cli スキル）。置き方は answers/AGENTS.md「挿絵」と同じ
-        └── deliverables/        # 発表資料（marp-deck スキル）
+        └── deliverables/        # 発表資料（marp-deck スキル）。Git 管理しない（`.gitignore`）
 ```
 
 - 規模のフォルダは最初の題材を置くときに作る。slug は system と code をまたいで一意にする。練習のお題から昇格した題材は、元のお題（`practice/{scale}/{slug}.md`）と同じ規模・slug にする。
 - `code/` の読み物の書式（`{軸}.md` の派生など、上の木は system を前提にしている）は、最初の題材を作るときに決めてここに書く。
 - フォルダに置けるのは上の名前だけ。`decisions/`・`QA.md`・派生・`img/`・`deliverables/` は必要になってから作る。
+- `deliverables/` は重いので Git 管理しない（`.gitignore`）。README の目次などからリンクしない。理由: ほかの人の環境ではリンク切れになる。
 - 挿絵は本文から `![画像の役割を1文で](img/{名前}.webp)` で載せる。決まりは [answers/AGENTS.md](../answers/AGENTS.md)「挿絵」と同じ（既定は作らない、設計の要点を思い出せる絵だけ、構造は Mermaid、文字を描かせない、`.webp`・圧縮 `.jpg`、サイドカー `.json`・縮小版はコミットしない）。
 - 題材を足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
 

@@ -32,7 +32,7 @@ Checks:
       warns when an image is not linked from any Markdown file in the topic folder
     - a slug is unique across scales (practice and reading each);
       reading/{scale}/{slug}/ with the same slug as a practice topic is in the same scale
-    - relative Markdown links resolve (root *.md, reading/, practice/, answers/) and never point into workspace/
+    - relative Markdown links resolve (root *.md, reading/, practice/, answers/) and never point into workspace/ or deliverables/
 
 `workspace/`, `temp/` and `.claude/` are not checked.
 Problems are printed as `path:line: message`.
@@ -327,6 +327,8 @@ class Linter:
                     resolved = (path.parent / unquote(target.split("#", 1)[0])).resolve()
                     if resolved == workspace or workspace in resolved.parents:
                         self.err(path, no, f"workspace/ は Git 外なのでリンクしない: {target}")
+                    elif "deliverables" in resolved.parts and "deliverables" not in path.resolve().parts:
+                        self.err(path, no, f"deliverables/ は Git 外なのでリンクしない: {target}")
                     elif practice in path.resolve().parents and (resolved == answers or answers in resolved.parents):
                         self.err(path, no, f"practice/ から answers/ へリンクしない（ネタバレになる）: {target}")
                     elif not resolved.exists():
