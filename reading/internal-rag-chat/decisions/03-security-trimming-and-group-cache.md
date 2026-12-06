@@ -1,12 +1,6 @@
----
-type: Build Note
-status: recorded
-build: internal-rag-chat
----
-
 # ADR 03: 権限トリミング (ACL フィルタ) と Entra ID グループ解決方式
 
-## 段
+## 状況
 
 ### 背景
 

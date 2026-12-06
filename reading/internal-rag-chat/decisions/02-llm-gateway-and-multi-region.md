@@ -1,12 +1,6 @@
----
-type: Build Note
-status: recorded
-build: internal-rag-chat
----
-
 # ADR 02: LLM 推論のマルチリージョン分散と AI Gateway (APIM) の導入
 
-## 段
+## 状況
 
 ### 背景
 

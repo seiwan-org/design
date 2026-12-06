@@ -1,8 +1,3 @@
----
-type: Build
-status: assembled
----
-
 # 社内ドキュメント RAG チャット
 
 ## 作るまとまり
@@ -21,22 +16,11 @@ status: assembled
 
 Azure OpenAI / AI Foundry, Azure AI Search, Blob Storage, Functions, Container Apps, Cosmos DB, Entra ID, API Management
 
-### 進捗
-
-- [x] 要件定義
-- [x] 規模見積もり
-- [x] 全体構成
-- [x] API / データモデル
-- [x] 深掘り
-  - [Deep Dive 01: チャンク分割・ハイブリッド検索・リランキングと精度評価](internal-rag-chat.md)
-  - [Deep Dive 02: SharePoint ACL 権限トリミングと差分同期の詳細](internal-rag-chat.md)
-  - [Deep Dive 03: LLM レイテンシ(TTFT 3秒以内)・TPM レート制限・プロンプト防御の詳細](internal-rag-chat.md)
-
 ### 設計判断 (ADR)
 
-- [ADR 01: SharePoint 文書取り込みと ACL 同期パイプラインの方式](internal-rag-chat--01-ingestion-and-acl-sync.md)
-- [ADR 02: LLM 推論のマルチリージョン分散と AI Gateway (APIM) の導入](internal-rag-chat--02-llm-gateway-and-multi-region.md)
-- [ADR 03: 権限トリミング (ACL フィルタ) と Entra ID グループ解決方式](internal-rag-chat--03-security-trimming-and-group-cache.md)
+- [ADR 01: SharePoint 文書取り込みと ACL 同期パイプラインの方式](decisions/01-ingestion-and-acl-sync.md)
+- [ADR 02: LLM 推論のマルチリージョン分散と AI Gateway (APIM) の導入](decisions/02-llm-gateway-and-multi-region.md)
+- [ADR 03: 権限トリミング (ACL フィルタ) と Entra ID グループ解決方式](decisions/03-security-trimming-and-group-cache.md)
 
 ### スコープ外
 
@@ -44,17 +28,9 @@ Azure OpenAI / AI Foundry, Azure AI Search, Blob Storage, Functions, Container A
 - 画像・動画など非テキストの理解(テキスト抽出可能な文書に限定して簡略化)
 - フロントエンド UI の詳細設計
 
-## いまの段
-
-なし
-
-## 済んだ段
-
-判断は [internal-rag-chat--01-ingestion-and-acl-sync.md](internal-rag-chat--01-ingestion-and-acl-sync.md), [internal-rag-chat--02-llm-gateway-and-multi-region.md](internal-rag-chat--02-llm-gateway-and-multi-region.md), [internal-rag-chat--03-security-trimming-and-group-cache.md](internal-rag-chat--03-security-trimming-and-group-cache.md)。
+## 設計
 
 ### 01. 要件定義
-
-**01. 要件定義**
 
 ### 想定する利用シーン
 
@@ -105,8 +81,6 @@ Azure OpenAI / AI Foundry, Azure AI Search, Blob Storage, Functions, Container A
 5. **精度評価**: オンライン評価(👍/👎・出典クリック率)と、ゴールデンデータセットによるオフライン自動評価の両方をスコープに含める。
 
 ### 02. 規模見積もり
-
-**02. 規模見積もり**
 
 ### 1. 前提パラメータ
 
@@ -217,8 +191,6 @@ Azure OpenAI / AI Foundry, Azure AI Search, Blob Storage, Functions, Container A
    - $1,000,000 \text{ 文書} \times 50 \text{ KB} \approx \mathbf{50 \text{ GB}}$ (元ファイル自体は SharePoint 上に存在し、必要に応じてステージング保存)
 
 ### 03. 全体構成 (High-Level Design)
-
-**03. 全体構成 (High-Level Design)**
 
 ### 1. アーキテクチャ全体図
 
@@ -379,8 +351,6 @@ flowchart LR
 
 ### 04. API 設計
 
-**04. API 設計**
-
 ### 1. 認証・認可の共通仕様
 
 - **認証方式**: Microsoft Entra ID による OIDC / OAuth 2.0 Bearer トークン認証 (`Authorization: Bearer <JWT>`)
@@ -477,8 +447,6 @@ data: {"messageId":"msg_01J9Z8K2M3N4P5","conversationId":"conv_01J9Z8J0A1B2C3","
 | `200 OK` (該当文書 0 件) | AI Search の ACL フィルタ後の結果が 0 件(またはスコア閾値未満) | LLM で推測回答せず、「権限のある社内文書から該当する情報が見つかりませんでした」と定型イベントを返却 |
 
 ### 05. データモデル設計
-
-**05. データモデル設計**
 
 ### 1. Azure AI Search インデックススキーマ (`chunks-index`)
 

@@ -1,12 +1,6 @@
----
-type: Build Note
-status: recorded
-build: realtime-collab-chat
----
-
 # ADR 01: WebSocket 接続管理基盤の選定(AWS)
 
-## 段
+## 状況
 
 ### 背景
 

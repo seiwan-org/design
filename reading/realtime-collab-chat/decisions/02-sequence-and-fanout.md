@@ -1,12 +1,6 @@
----
-type: Build Note
-status: recorded
-build: realtime-collab-chat
----
-
 # ADR 02: メッセージ連番採番・永続化とファンアウト方式
 
-## 段
+## 状況
 
 ### 背景
 

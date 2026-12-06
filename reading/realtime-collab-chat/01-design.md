@@ -1,8 +1,3 @@
----
-type: Build
-status: assembled
----
-
 # リアルタイムチャット(Slack ライク)
 
 ## 作るまとまり
@@ -21,18 +16,10 @@ status: assembled
 
 ALB / NLB, Amazon ECS (Fargate), Amazon ElastiCache (Valkey / Redis), Amazon DynamoDB (DynamoDB Streams), Amazon SQS, AWS Lambda, Amazon SNS (Mobile Push), Amazon S3, Amazon CloudFront
 
-### 進捗
-
-- [x] 要件定義
-- [x] 規模見積もり
-- [x] 全体構成
-- [x] API / データモデル
-- [x] 深掘り
-
 ### 設計判断(ADR)
 
-- [decisions/01-websocket-gateway.md](realtime-collab-chat--01-websocket-gateway.md): WebSocket 接続管理基盤の選定
-- [decisions/02-sequence-and-fanout.md](realtime-collab-chat--02-sequence-and-fanout.md): メッセージ連番採番・永続化とファンアウト方式
+- [ADR 01](decisions/01-websocket-gateway.md): WebSocket 接続管理基盤の選定
+- [ADR 02](decisions/02-sequence-and-fanout.md): メッセージ連番採番・永続化とファンアウト方式
 
 ### スコープ外
 
@@ -41,17 +28,9 @@ ALB / NLB, Amazon ECS (Fargate), Amazon ElastiCache (Valkey / Redis), Amazon Dyn
 - エンドツーエンド暗号化(鍵管理が主題になり、チャットの分散設計から外れるため)
 - 全文検索・リアクション・Webhook・マルチリージョン同時書き込み(初期設計から外し、後半の深掘り候補とする)
 
-## いまの段
-
-なし
-
-## 済んだ段
-
-判断は [realtime-collab-chat--01-websocket-gateway.md](realtime-collab-chat--01-websocket-gateway.md), [realtime-collab-chat--02-sequence-and-fanout.md](realtime-collab-chat--02-sequence-and-fanout.md)。
+## 設計
 
 ### 01. 要件定義
-
-**01. 要件定義**
 
 ### 想定する利用シーン
 
@@ -114,8 +93,6 @@ ALB / NLB, Amazon ECS (Fargate), Amazon ElastiCache (Valkey / Redis), Amazon Dyn
 
 ### 02. 規模見積もり
 
-**02. 規模見積もり**
-
 [01-requirements.md](realtime-collab-chat.md) の非機能要件に基づき、トラフィック(QPS)・コネクション・ストレージ・帯域幅を見積もる。
 
 ### 1. トラフィック(メッセージ送受信・ファンアウト)
@@ -155,8 +132,6 @@ ALB / NLB, Amazon ECS (Fargate), Amazon ElastiCache (Valkey / Redis), Amazon Dyn
   - ファイルダウンロード: CDN (Amazon CloudFront) から配信する。
 
 ### 03. 全体構成(High-Level Design)
-
-**03. 全体構成(High-Level Design)**
 
 ### 1. アーキテクチャ全体図
 
@@ -289,8 +264,6 @@ sequenceDiagram
 
 ### 04. API・プロトコル設計
 
-**04. API・プロトコル設計**
-
 ### 1. 通信プロトコルの役割分担
 
 クライアントとサーバー間の通信は、性質に応じて **REST API (HTTPS)** と **WebSocket (WSS)** に明確に分離する。
@@ -420,8 +393,6 @@ sequenceDiagram
      3. 300ms 経過しても届かなければ、`GET /v1/channels/{id}/messages?after_seq=100&limit=5` を呼び出す。DB 上にも `101` が存在しない場合は「採番後の DB 書き込み失敗による永久欠番」と判定し、`101` をスキップして `102` を描画する。
 
 ### 05. データモデル設計
-
-**05. データモデル設計**
 
 可読性とアクセスパターンの明確さを重視し、**Amazon DynamoDB** の用途別マルチテーブル構成と **Amazon ElastiCache (Valkey / Redis)** のインメモリデータ構造を定義する。
 

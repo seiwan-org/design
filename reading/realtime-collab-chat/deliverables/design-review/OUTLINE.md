@@ -5,15 +5,9 @@ audience: 設計レビューの参加エンジニア（バックエンド・イ�
 purpose: ピーク150万接続・最大10万人チャンネルに対応し、厳密な順序保証と低遅延配信（p99 500ms以内）を両立するAWSアーキテクチャの全体像と設計判断を共有する
 duration: 10分（全11枚）
 source:
-  - README.md
-  - work/01-requirements.md
-  - work/02-estimation.md
-  - work/03-high-level.md
-  - work/04-api.md
-  - work/05-data-model.md
-  - work/deep-dive/scalability-and-resilience.md
-  - decisions/01-websocket-gateway.md
-  - decisions/02-sequence-and-fanout.md
+  - ../../01-design.md
+  - ../../decisions/01-websocket-gateway.md
+  - ../../decisions/02-sequence-and-fanout.md
 ---
 
 # リアルタイムチャットシステム設計（Slack ライク） 構成案
@@ -157,6 +151,6 @@ source:
 ## 確認事項
 
 - **想定する聞き手・目的・発表時間**: 「設計レビューの参加エンジニア向け」「約10分（全11枚）」と仮置きしましたが、枚数の増減や重点を置きたいパート（例：Deep Dive をもっと詳しく／もっとコンパクトに、など）はありますか？
-- **資料フォルダ名**: `builds/realtime-collab-chat/deliverables/design-review/` としましたが、この名前でよいでしょうか？
+- **資料フォルダ名**: `reading/realtime-collab-chat/deliverables/design-review/` としましたが、この名前でよいでしょうか？
 - この構成案（`OUTLINE.md`）で問題なければ **OK** とお伝えください（その後、`slides.md` と `pptx` の作成に進みます）。
 

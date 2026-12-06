@@ -1,12 +1,6 @@
----
-type: Build Note
-status: recorded
-build: internal-rag-chat
----
-
 # ADR 01: SharePoint 文書取り込みと ACL 同期パイプラインの方式
 
-## 段
+## 状況
 
 ### 背景
 
