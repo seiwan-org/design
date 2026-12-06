@@ -1,49 +1,82 @@
-## `design` の作業規約
+リポジトリの概要は [README.md](README.md) を参照。
 
-複数の部分が同時に動いて、はじめて意味があるまとまりを、解く・読む・組み立てる・部品を掘る、の4活動で学ぶ場所。書式の正本は `core/applied-quiz/guides/format.md`。このフォルダにはガイドを複製しない。正本はフォルダの外にあるので、ここからリンクは張らない。
+# ルール
 
-作業を始める前に、場面に対応するガイドを読む。
+## このリポジトリの役割
 
-| 場面 | 正本 |
+複数の部分が同時に動いて、はじめて意味があるシステムの設計を学ぶ。活動は「読む」と「練習する」の2つで、置き場所をトップフォルダで分ける。
+
+| フォルダ | 役割 | Git |
+| --- | --- | --- |
+| [reading/](reading/README.md) | 読み物。完成した設計と、その設計判断・質問と回答 | 管理する |
+| [practice/](practice/README.md) | 練習のお題。状況・要件・規模だけ | 管理する |
+| `workspace/` | 各自の回答と AI のフィードバック、調べたメモ | 管理しない（`.gitignore`） |
+
+技術そのもの（Redis の仕組み、CAP 定理など）の解説はここに置かず、concepts リポジトリの `knowledge/` に書く。理由: 技術の概念の解説は concepts の役割で、design はシステム設計に絞る。
+
+## 作業ごとに読むもの
+
+サブフォルダの AGENTS.md・スキルは自動では読まれない。作業の前に読む。
+
+| 作業 | 読むもの |
 | --- | --- |
-| 動くまとまりの問題を出す・条件を出して答えさせる | `core/applied-quiz/guides/solving.md` |
-| 完成して動いているものを読ませ、質問する | `core/applied-quiz/guides/reading.md` |
-| 対話でまとまりを一段ずつ作る | `core/applied-quiz/guides/assembling.md` |
-| 1つの部品を、動いている状況の問題で掘る | `core/applied-quiz/guides/digging.md` |
-| パス・frontmatter・見出し・lint の意味を確かめる | `core/applied-quiz/guides/format.md` |
+| 読み物を書く・質問に答える | [reading/AGENTS.md](reading/AGENTS.md) |
+| お題を作る | [practice/AGENTS.md](practice/AGENTS.md) |
+| 回答にフィードバックする・追加課題を出す・読み物へ昇格する | [design-practice スキル](.claude/skills/design-practice/SKILL.md) |
+| 発表資料（pptx）を作る | [marp-deck スキル](.claude/skills/marp-deck/SKILL.md)（依頼されたときだけ） |
+
+## workspace/（Git 外の作業場）
+
+- `workspace/{slug}/` に1お題1フォルダ。`{slug}` は `practice/{slug}.md` と同じにする。
+  - `answer.md` — 学習者の自由形式の回答。末尾の「AI フィードバック」欄に、AI が日付見出しで追記する
+  - それ以外（`notes.md` など）は形式自由。調べたこと、途中の図など
+- Git 管理のファイル（`reading/`・`practice/`・README など）から `workspace/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。
+- `workspace/` のファイルは依頼がない限り消さない。昇格した後も残す。
 
 ## 不変条件
 
-- 解く・読む・部品を掘るでは、頼まれるまで答えの本文を書かない。理由: 先に書くと、学習者の文面が残らない。正本は `core/applied-quiz/guides/solving.md`。
-- `unanswered` のあいだは `## 学習者の答え` を置かず、残すときはその見出しを最後にして学習者の文面だけを書く。理由: 空の答え欄は、まだ残していないのに答えの場所が先に見える。
-- 聞いた事実は、解くファイルと対の事実ファイルにだけ書き、そこへ答えを書かない。理由: 答えが混ざると、次に開いたときに先に出てしまう。
-- 読む活動は、題材ごとに基本を1本にする。別の題材は別の `{slug}` で置く。派生は軸を1つだけにし、差分だけを書き、その基本の原稿は書き換えない。理由: 同じ題材の基本を書き換えると、変える前の文面が残らない。正本は `core/applied-quiz/guides/reading.md`。
-- 組み立ての判断は学習者がする。決まる前の判断ファイルは置かない。判断メモの `status` は `recorded` だけにする。理由: このメモは練習の記録であり、採否台帳ではない。
-- 部品を掘るとき、具体名は掘る部品1つだけにする。周りは役割の名前で書く。理由: 周りまで具体名にすると、掘っている部品がどれか分からない。
-- 学習リポジトリ全体、外の練習ログのレビュー、採否台帳は、解く・読む・組み立てる・部品を掘るのファイルに書かない。用語だけの解説は `docs/` に置く。このフォルダの外へは出さない。
-- ファイルを作成・更新したら、リポジトリのルートで検査がエラー0で終わることを確認する（標準ライブラリのみ。`uv` が無ければ `python` でよい）。
+残すルールはこの2つだけ。回答の型・設問への番号付き回答・status 管理は持たない。理由: 回答指針が細かいと、解くこと自体が負担になる。
 
-  ```bash
-  uv run core/applied-quiz/lint_applied_quiz.py temp/design
-  ```
+- **AI は頼まれるまで模範解答を書かない。** お題にも、フィードバックにも、答えそのものを先に書かない。ヒント・問い・反例・追加課題の形で返す。理由: 自分で考える前に答えが見えると、練習にならない。
+- **学習者の文面は書き換えない。** フィードバックは末尾の欄へ日付見出しで追記する（共通ベースライン 5）。理由: 考えた跡とフィードバックの履歴を残す。
 
-## サンプル
+## 書いた後に更新するもの
 
-書式の見本は `core/applied-quiz/references/` にある。このフォルダのファイルは、その見本と同じパスの形で、システム設計の題材を書いたものである。
+- 読み物を足した → [reading/README.md](reading/README.md) の一覧
+- お題を足した → [practice/README.md](practice/README.md) の一覧
+- 作業の最後に `just lint`（共通ベースライン 7）
 
-| 書くもの | このフォルダの例 |
+## ガードレール
+
+- 依頼者以外が書いたものの扱いは共通ベースライン 3。
+- `temp/` は参照専用。編集しない。
+- 発表資料は依頼されたときだけ作る。
+
+## 環境
+
+- Windows。シェルは Git Bash か PowerShell
+- Python の実行と依存管理には uv を使う（pip や venv を直接使わない）
+
+## 共通ベースライン
+
+concepts・design・leet の3リポジトリで同じ文面を置く。変えるときは3つを揃える（文面の正本は concepts）。このリポジトリでの具体的な場所は次の「このリポジトリでの当てはめ」に書く。
+
+1. **入口ファイル**: `README.md`（人向け: 何があり、どう使うか）・`AGENTS.md`（エージェント向けルール。冒頭で README を指す）・`CLAUDE.md`（`@./AGENTS.md` の1行だけ）。下位フォルダに AGENTS.md を置くのは、書き方が違うフォルダだけ。理由: 人とエージェントで読むものを分け、どのエージェントからも同じルールが読めるようにする。
+2. **置き場所の3分類**: トップフォルダで「Git 管理の共有物（長く残す）」「Git 外の個人の作業場」「`temp/`（Git 外。生成物・一時ファイル）」を分ける。理由: 共有物と個人の作業が混ざると、何を残すべきか分からなくなる。
+3. **作成者**: Git 管理の共有物には frontmatter `authors: [...]`・`created`・`updated`（YYYY-MM-DD）を付ける。値は `git config user.name`。人ごとのフォルダは作らない。依頼者が `authors` にいない共有物を大きく書き換えるときは、先に確認する。理由: フォルダで分けると共有物が人ごとに散らばるので、誰が書いたかはファイル側に残す。
+4. **昇格**: 個人の作業から共有物へは「昇格」で移す。昇格はコピーではなく書き直しで、共有物の書式に合わせる。理由: 作業中のメモは本人向けの書き方のままでは、ほかの人が読めない。
+5. **AI フィードバックの書き方**: 学習者の文面・コードは書き換えない。講評は対象ファイル末尾の欄へ日付見出しで追記する（Markdown は `### YYYY-MM-DD`、コードは `# --- YYYY-MM-DD ---` のコメント行）。答えをいきなり出さず、ヒントから書く（求められたときは除く）。関連する共有ノート・解説があればリンクする。理由: 学習者が考えた跡と講評の履歴を残す。
+6. **図と調査**: 図は Mermaid を基本にし、`diagram` スキルに従う。調べ物は `web-lookup` スキルを使う。仕様・数値には出典 URL と前提を添える。理由: Mermaid は差分が読め、出典があれば後から確かめ直せる。
+7. **検査**: `just lint` で `tools/lint_repo.py`（PEP 723・`uv run`）を実行し、作業の最後にエラーを0にする。規約を変えたら、スクリプトも同じコミットで直す。理由: 規約と検査がずれると、どちらが正しいか分からなくなる。
+8. **スキルの置き場所**: 実体は `.claude/skills/`、`.agents/skills` はそこへの相対シンボリックリンク（`../.claude/skills`）。既製スキルは `skill-tools` で入れてコミットし、`.skill-tools/` はコミットしない。理由: Claude Code 以外のエージェントも同じスキルを使えるようにし、`.skill-tools/` に入るローカルの絶対パスを共有しない。
+
+### このリポジトリでの当てはめ
+
+| 項目 | design での扱い |
 | --- | --- |
-| 解く | `quiz/ec-cart-problem.md` |
-| 聞かれた事実 | `quiz/queue-notification-problem-facts.md` |
-| 読む・基本 | `walkthroughs/news-feed.md` |
-| 読む・派生 | `walkthroughs/news-feed--aws.md` |
-| 組み立て | `builds/internal-rag-chat.md` |
-| 判断メモ | `builds/internal-rag-chat--01-ingestion-and-acl-sync.md` |
-| 部品を掘る | `spotlights/azure-service-bus-order-queue-basics.md` |
-
-## 導入先固有の運用
-
-- 図は Mermaid で書く。数値には前提を書く。
-- 調査は `web-lookup` を使う。
-- 用語だけの解説は `docs/` にある。手順は `docs/AGENTS.md`。
-- 発表資料は `builds/deliverables/` と `walkthroughs/deliverables/` にある。デッキのスキルは `.claude/skills/marp-deck/` にある。
+| 2. 共有物 | `reading/`・`practice/` |
+| 2. 個人の作業場 | `workspace/`（`.gitignore`。フィードバックもここに書くので Git に入らない） |
+| 2. `temp/` | 参照用の持ち込み置き場・生成物。編集しない |
+| 3. 作成者 | `reading/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）と `practice/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）に `authors`・`created`・`updated` |
+| 4. 昇格 | `workspace/{slug}/` → `reading/{slug}/`（[design-practice スキル](.claude/skills/design-practice/SKILL.md)） |
+| 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{slug}/QA.md` |
