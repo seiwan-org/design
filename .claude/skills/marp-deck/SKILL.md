@@ -12,15 +12,9 @@ allowed-tools: Bash(pnpm dlx *)
 
 ## 1. 置き場所を決める
 
-題材のフォルダ直下に `deliverables/<資料名>/` を作る(資料名は英小文字のケバブケース、例: `design-review`)
+読み物の題材フォルダ直下に `reading/<題材>/deliverables/<資料名>/` を作る(資料名は英小文字のケバブケース、例: `design-review`)。基本と派生(`aws.md` など)をまたぐ資料でも、題材直下に 1 つにする。
 
-| 題材 | 置き場所 |
-| --- | --- |
-| builds | `builds/<名前>/deliverables/<資料名>/` |
-| quiz | `quiz/<トピック>/<問題名>/deliverables/<資料名>/` |
-| spotlights | `spotlights/<名前>/deliverables/<資料名>/` |
-| walkthroughs | `walkthroughs/<area>/<題材>/deliverables/<資料名>/`(base / バリアントをまたいでも題材直下に 1 つ) |
-
+- 練習の回答(`workspace/`)から資料を作りたいときは、先に読み物へ昇格する(design-practice スキル)。理由: `workspace/` は Git 外で、資料が共有されない
 - 対象の題材が会話や開いているファイルから特定できない場合だけ、ユーザーに聞く
 - 同じ資料名のフォルダが既にあれば、上書きせず更新か別名かを確認する
 

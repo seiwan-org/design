@@ -93,7 +93,7 @@ ALB / NLB, Amazon ECS (Fargate), Amazon ElastiCache (Valkey / Redis), Amazon Dyn
 
 ### 02. 規模見積もり
 
-[01-requirements.md](realtime-collab-chat.md) の非機能要件に基づき、トラフィック(QPS)・コネクション・ストレージ・帯域幅を見積もる。
+上の「01. 要件定義」の非機能要件に基づき、トラフィック(QPS)・コネクション・ストレージ・帯域幅を見積もる。
 
 ### 1. トラフィック(メッセージ送受信・ファンアウト)
 
@@ -508,7 +508,7 @@ erDiagram
 
 **Deep Dive: 大規模接続・ファンアウトと障害耐性**
 
-基本設計([03-high-level.md](realtime-collab-chat.md), [04-api.md](realtime-collab-chat.md), [05-data-model.md](realtime-collab-chat.md))をベースに、本番運用時にボトルネックや単一障害点になり得る **3 つの限界シナリオ** とその対策を具体化する。
+基本設計(上の「03. 全体構成」「04. API・プロトコル設計」「05. データモデル設計」)をベースに、本番運用時にボトルネックや単一障害点になり得る **3 つの限界シナリオ** とその対策を具体化する。
 
 ---
 

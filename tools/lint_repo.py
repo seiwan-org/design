@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml"]
+# ///
+"""Lint the layout rules of this repository (reading/ and practice/).
+
+Usage:
+    uv run tools/lint_repo.py [--strict]
+
+The rules are copied from AGENTS.md, reading/AGENTS.md and practice/AGENTS.md.
+Those files are the source of truth: when a rule changes there, change this script too.
+
+Checks:
+    - root / reading / practice have AGENTS.md and CLAUDE.md; CLAUDE.md is only `@./AGENTS.md`
+    - the first line of the root AGENTS.md links README.md
+    - no AGENTS.md / CLAUDE.md below reading/{slug}/
+    - top folders are only reading / practice / workspace / temp / tools (+ dot folders)
+    - workspace/ is not tracked by git (`git ls-files workspace` is empty)
+    - reading/{slug}/: kebab-case name; holds README.md, NN-{name}.md (at least one), {axis}.md,
+      QA.md, decisions/NN-{name}.md and deliverables/ only;
+      README.md frontmatter authors / created / updated; listed in reading/README.md
+    - practice/{slug}.md: kebab-case name; frontmatter authors / created / updated (focus optional);
+      no learner answer section; listed in practice/README.md
+    - relative Markdown links resolve (root *.md, reading/, practice/) and never point into workspace/
+
+`workspace/`, `temp/` and `.claude/` are not checked.
+Problems are printed as `path:line: message`.
+Exit code 1 if any error. `--strict` also fails on warnings.
+"""
+
+import argparse
+import datetime as dt
+import re
+import subprocess
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CLAUDE_BODY = "@./AGENTS.md"
+RULE_FILES = ("AGENTS.md", "CLAUDE.md")
+INDEX_FILES = ("README.md",) + RULE_FILES
+KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+NUMBERED = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
+TOP_DIRS = {"reading", "practice", "workspace", "temp", "tools"}
+AUTHOR_KEYS = ("authors", "created", "updated")
+ANSWER_HEADINGS = re.compile(r"^#{1,6} *(学習者の答え|回答欄|AI フィードバック)", re.M)
+LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+INLINE_CODE_RE = re.compile(r"`[^`]*`")
+FENCE_RE = re.compile(r"^\s*(```|~~~)")
+
+
+class Linter:
+    def __init__(self, root):
+        self.root = root
+        self.errors, self.warnings = [], []
+
+    def _fmt(self, path, line, msg):
+        rel = path.relative_to(self.root).as_posix() if path != self.root else "."
+        return f"{rel}:{line}: {msg}" if line else f"{rel}: {msg}"
+
+    def err(self, path, line, msg):
+        self.errors.append(self._fmt(path, line, msg))
+
+    def warn(self, path, line, msg):
+        self.warnings.append(self._fmt(path, line, msg))
+
+    # --- helpers -----------------------------------------------------------
+
+    def frontmatter(self, path):
+        """Return the frontmatter dict, or None after reporting an error."""
+        text = path.read_text(encoding="utf-8")
+        match = re.match(r"^---\r?\n(.*?)\r?\n---", text, re.DOTALL)
+        if not match:
+            self.err(path, 1, "frontmatter が無い")
+            return None
+        try:
+            data = yaml.safe_load(match.group(1))
+        except yaml.YAMLError as e:
+            self.err(path, 1, f"frontmatter が YAML として読めない: {e}")
+            return None
+        if not isinstance(data, dict):
+            self.err(path, 1, "frontmatter が key: value の形になっていない")
+            return None
+        return data
+
+    def check_keys(self, path, data, keys):
+        for key in keys:
+            if key not in data:
+                self.err(path, 1, f"frontmatter に {key} が無い")
+        if "authors" in data and not (isinstance(data["authors"], list) and data["authors"]):
+            self.err(path, 1, "frontmatter の authors は1人以上の配列にする")
+        for key in ("created", "updated"):
+            if key in data and not isinstance(data[key], dt.date):
+                self.err(path, 1, f"frontmatter の {key} は YYYY-MM-DD にする")
+
+    @staticmethod
+    def children(folder):
+        return [p for p in sorted(folder.iterdir()) if not p.name.startswith(".")]
+
+    # --- checks ------------------------------------------------------------
+
+    def check_rule_files(self):
+        if not (self.root / "README.md").exists():
+            self.err(self.root, 0, "必須ファイル README.md が無い")
+        for folder in (self.root, self.root / "reading", self.root / "practice"):
+            for name in RULE_FILES:
+                if not (folder / name).exists():
+                    self.err(folder, 0, f"必須ファイル {name} が無い")
+            claude = folder / "CLAUDE.md"
+            if claude.exists() and claude.read_text(encoding="utf-8").strip() != CLAUDE_BODY:
+                self.err(claude, 1, f"CLAUDE.md の中身は `{CLAUDE_BODY}` の1行だけにする")
+        agents = self.root / "AGENTS.md"
+        if agents.exists():
+            lines = [l for l in agents.read_text(encoding="utf-8").splitlines() if l.strip()]
+            if not lines or "](README.md)" not in lines[0]:
+                self.err(agents, 1, "AGENTS.md の冒頭の行で README.md を指す（共通ベースライン 1）")
+        for name in RULE_FILES:
+            for path in sorted((self.root / "reading").glob(f"*/**/{name}")):
+                self.err(path, 0, f"{name} はルート・reading/・practice/ にだけ置く")
+
+    def check_top(self):
+        for path in self.children(self.root):
+            if path.is_dir() and path.name not in TOP_DIRS:
+                self.err(path, 0, f"トップフォルダは {' / '.join(sorted(TOP_DIRS))} だけ（共通ベースライン 2）")
+
+    def check_workspace_untracked(self):
+        try:
+            out = subprocess.run(
+                ["git", "ls-files", "workspace"],
+                cwd=self.root, capture_output=True, text=True, check=True,
+            ).stdout
+        except (OSError, subprocess.CalledProcessError) as e:
+            self.warn(self.root, 0, f"git ls-files を実行できなかった: {e}")
+            return
+        for line in out.splitlines()[:5]:
+            self.err(self.root / line, 0, "workspace/ は Git 外の作業場。追跡しない（git rm --cached）")
+
+    def index_text(self, folder):
+        index = folder / "README.md"
+        if not index.exists():
+            self.err(folder, 0, "必須ファイル README.md が無い")
+            return index, ""
+        return index, index.read_text(encoding="utf-8")
+
+    def check_reading(self):
+        reading = self.root / "reading"
+        index, index_text = self.index_text(reading)
+        for topic in self.children(reading):
+            if topic.is_file():
+                if topic.name not in INDEX_FILES:
+                    self.err(topic, 0, "reading/ 直下には README.md・AGENTS.md・CLAUDE.md と題材フォルダだけを置く")
+                continue
+            if not KEBAB.match(topic.name):
+                self.err(topic, 0, "題材フォルダ名は英小文字のケバブケースにする")
+            if f"]({topic.name}/README.md)" not in index_text:
+                self.err(index, 0, f"{topic.name} が一覧に無い")
+            bodies = 0
+            for path in self.children(topic):
+                if path.is_dir():
+                    if path.name == "deliverables":
+                        continue
+                    if path.name == "decisions":
+                        for note in self.children(path):
+                            if not (note.is_file() and NUMBERED.match(note.name)):
+                                self.err(note, 0, "decisions/ に置けるのは NN-{名前}.md だけ")
+                        continue
+                    self.err(path, 0, "題材フォルダに置けるフォルダは decisions/ と deliverables/ だけ")
+                    continue
+                if path.name in ("README.md", "QA.md"):
+                    continue
+                if NUMBERED.match(path.name):
+                    bodies += 1
+                    continue
+                if path.suffix == ".md" and KEBAB.match(path.stem):
+                    continue  # 派生（{軸}.md）
+                self.err(path, 0, "題材フォルダに置けるのは README.md・NN-{名前}.md・{軸}.md・QA.md だけ")
+            if bodies == 0:
+                self.err(topic, 0, "本文 NN-{名前}.md（例: 01-design.md）が無い")
+            readme = topic / "README.md"
+            if not readme.exists():
+                self.err(topic, 0, "必須ファイル README.md が無い")
+            elif (data := self.frontmatter(readme)) is not None:
+                self.check_keys(readme, data, AUTHOR_KEYS)
+
+    def check_practice(self):
+        practice = self.root / "practice"
+        index, index_text = self.index_text(practice)
+        for path in self.children(practice):
+            if path.name in INDEX_FILES:
+                continue
+            if not (path.is_file() and path.suffix == ".md"):
+                self.err(path, 0, "practice/ には {slug}.md のお題だけを置く")
+                continue
+            if not KEBAB.match(path.stem):
+                self.err(path, 0, "お題のファイル名は英小文字のケバブケースにする")
+            if f"]({path.name})" not in index_text:
+                self.err(index, 0, f"{path.name} が一覧に無い")
+            if (data := self.frontmatter(path)) is not None:
+                self.check_keys(path, data, AUTHOR_KEYS)
+                if "focus" in data and not (isinstance(data["focus"], str) and data["focus"].strip()):
+                    self.err(path, 1, "frontmatter の focus は掘る部品の名前（文字列）にする")
+            if m := ANSWER_HEADINGS.search(path.read_text(encoding="utf-8")):
+                self.err(path, 0, f"お題に回答欄を置かない（workspace/ に書く）: {m.group(0).strip()}")
+
+    def check_links(self):
+        workspace = (self.root / "workspace").resolve()
+        files = sorted(self.root.glob("*.md"))
+        for top in ("reading", "practice"):
+            files += sorted((self.root / top).rglob("*.md"))
+        for path in files:
+            in_fence = False
+            for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if FENCE_RE.match(line):
+                    in_fence = not in_fence
+                    continue
+                if in_fence:
+                    continue
+                for target in LINK_RE.findall(INLINE_CODE_RE.sub("", line)):
+                    if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith("#"):
+                        continue
+                    resolved = (path.parent / unquote(target.split("#", 1)[0])).resolve()
+                    if resolved == workspace or workspace in resolved.parents:
+                        self.err(path, no, f"workspace/ は Git 外なのでリンクしない: {target}")
+                    elif not resolved.exists():
+                        self.err(path, no, f"リンク切れ: {target}")
+
+    def run(self):
+        self.check_rule_files()
+        self.check_top()
+        self.check_workspace_untracked()
+        if (self.root / "reading").is_dir():
+            self.check_reading()
+        if (self.root / "practice").is_dir():
+            self.check_practice()
+        self.check_links()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--strict", action="store_true", help="警告でも失敗扱いにする")
+    args = parser.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+    linter = Linter(ROOT)
+    linter.run()
+    for line in linter.warnings:
+        print(f"warn : {line}")
+    for line in linter.errors:
+        print(f"error: {line}")
+    print(f"lint_repo: {len(linter.errors)} error(s), {len(linter.warnings)} warning(s)")
+    return 1 if linter.errors or (args.strict and linter.warnings) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -42,7 +42,7 @@
 
 ### 関連
 
-- 配信の接続と連番の隣接題材: [リアルタイムチャット](../builds/realtime-collab-chat.md)
+- 配信の接続と連番の隣接題材: [リアルタイムチャット](../realtime-collab-chat/01-design.md)
 
 ## 同時に動く部分
 

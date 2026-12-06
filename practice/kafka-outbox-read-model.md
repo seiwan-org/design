@@ -6,7 +6,7 @@ updated: 2026-12-06
 
 # 注文イベントを「確実に出して、正しく反映する」(Kafka中級)
 
-- 前提となる問題: [kafka-order-events-problem](kafka-order-events-problem.md)(読んでいなくても解ける)
+- 前提となる問題: [kafka-order-events-problem](kafka-order-events.md)(読んでいなくても解ける)
 
 ## 背景
 

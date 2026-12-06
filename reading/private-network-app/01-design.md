@@ -28,7 +28,7 @@
 
 ### 関連
 
-- クイズ: [Azure VNet・Subnet設計と閉域化](../quiz/azure-vnet-private-network-problem.md)
+- 練習のお題: [Azure VNet・Subnet設計と閉域化](../../practice/azure-vnet-private-network.md)
 - 関連設計: [EC の共有 DB 権限設計](../ec-shared-db-roles/01-design.md)
 
 ## 同時に動く部分
