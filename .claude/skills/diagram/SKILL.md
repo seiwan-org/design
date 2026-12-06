@@ -33,7 +33,7 @@ description: Draws diagrams for this repository's notes — choosing between a M
 
    ```bash
    just mermaid reading                   # ファイルかディレクトリ（複数可）
-   just mermaid reading/some-page.md --all # 警告のない図もシートに入れる
+   just mermaid reading/system/some-topic/01-design.md --all # 警告のない図もシートに入れる
    ```
 
    - 実体は [scripts/check_mermaid.py](scripts/check_mermaid.py)。ブロックを抜き出して mermaid-cli をまとめて1回だけ起動し、PNG を出力先（既定は OS の一時ディレクトリの `mermaid-check/`。`--out` か環境変数 `MERMAID_CHECK_DIR` で変える。エージェントはスクラッチ用の場所を渡す）に置く。
