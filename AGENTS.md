@@ -17,7 +17,7 @@
 
 ### 規模（system / code）
 
-どのフォルダも、中を規模で `system/`・`code/` に分ける。
+`practice/`・`answers/`・`reading/` は、中を規模で `system/`・`code/` に分ける。`workspace/` は分けない（`{slug}` は規模をまたいで一意）。
 
 | 規模 | 扱うもの |
 | --- | --- |
