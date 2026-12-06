@@ -38,6 +38,7 @@
 | お題を作る | [practice/AGENTS.md](practice/AGENTS.md) |
 | 回答にフィードバックする・追加課題を出す・読み物へ昇格する | [design-practice スキル](.claude/skills/design-practice/SKILL.md) |
 | 回答を共有する（`answers/` へ移す） | [answers/AGENTS.md](answers/AGENTS.md)、[design-practice スキル](.claude/skills/design-practice/SKILL.md) |
+| 回答・読み物に挿絵を入れる | [imagegen-cli スキル](.claude/skills/imagegen-cli/SKILL.md)、置き場所は [answers/AGENTS.md](answers/AGENTS.md)「挿絵」・[reading/AGENTS.md](reading/AGENTS.md)（依頼されたとき・提案して了承されたときだけ） |
 | 発表資料（pptx）を作る | [marp-deck スキル](.claude/skills/marp-deck/SKILL.md)（依頼されたときだけ） |
 
 ## workspace/（Git 外の作業場）
@@ -53,7 +54,7 @@
 残すルールはこの2つだけ。回答の型・設問への番号付き回答・status 管理は持たない。理由: 回答指針が細かいと、解くこと自体が負担になる。
 
 - **AI は頼まれるまで模範解答を書かない。** お題にも、フィードバックにも、答えそのものを先に書かない。ヒント・問い・反例・追加課題の形で返す。理由: 自分で考える前に答えが見えると、練習にならない。
-- **学習者の文面は書き換えない。** フィードバックは末尾の欄へ日付見出しで追記する（共通ベースライン 5）。理由: 考えた跡とフィードバックの履歴を残す。`answers/` へ移すときは削って整えるが、学習者が書いていない設計は足さない（[answers/AGENTS.md](answers/AGENTS.md)）。
+- **学習者の文面は書き換えない。** フィードバックは末尾の欄へ日付見出しで追記する（共通ベースライン 5）。理由: 考えた跡とフィードバックの履歴を残す。`answers/` へ移すときは削って整えるが、学習者が書いていない設計は足さない（例外は取り込みで依頼者が補完を許したときだけ。[answers/AGENTS.md](answers/AGENTS.md)）。
 
 ## 書いた後に更新するもの
 
@@ -96,3 +97,4 @@ concepts・design・leet・zenn の4リポジトリで同じ文面を置く。�
 | 3. 作成者 | `reading/{scale}/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）・`practice/{scale}/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）・`answers/{scale}/{slug}/*.md`（[answers/AGENTS.md](answers/AGENTS.md)）に `authors`・`created`・`updated` |
 | 4. 昇格 | `workspace/{slug}/` → `reading/{scale}/{slug}/`（規模は元のお題と同じ。[design-practice スキル](.claude/skills/design-practice/SKILL.md)）。回答の記録は `workspace/{slug}/answer.md` → `answers/{scale}/{slug}/`（規模は元のお題と同じ）。こちらはコピーをベースに削って最終状態だけを残す（[answers/AGENTS.md](answers/AGENTS.md)） |
 | 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{scale}/{slug}/QA.md` |
+| 6. 図と調査 | 構造は Mermaid。印象を伝える挿絵（imagegen-cli スキルで生成）は `answers/{scale}/{slug}/img/`・`reading/{scale}/{slug}/img/` に置き、Markdown から `![説明](img/{名前}.webp)` で載せる。`practice/` には置かない（挿絵は答えの方向を示し、ネタバレになる） |

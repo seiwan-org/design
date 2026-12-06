@@ -20,12 +20,16 @@ Checks:
     - reading/, practice/ and answers/ hold only README.md / AGENTS.md / CLAUDE.md and the {scale}/ folders
       ({scale} is one of SCALES; a missing {scale}/ folder is fine)
     - reading/{scale}/{slug}/: kebab-case name; holds README.md, NN-{name}.md (at least one), {axis}.md,
-      QA.md, decisions/NN-{name}.md and deliverables/ only;
+      QA.md, decisions/NN-{name}.md, img/ and deliverables/ only;
       README.md frontmatter authors / created / updated; listed in reading/README.md as {scale}/{slug}/README.md
     - practice/{scale}/{slug}.md: kebab-case name; frontmatter authors / created / updated (focus optional);
       no learner answer section; listed in practice/README.md as {scale}/{slug}.md; never links into answers/
     - answers/{scale}/{slug}/{YYYY-MM-DD}-{name}.md: {scale}/{slug} matches practice/{scale}/{slug}.md;
-      frontmatter authors / created / updated; listed in answers/README.md as {scale}/{slug}/{file}
+      frontmatter authors / created / updated; listed in answers/README.md as {scale}/{slug}/{file};
+      the folder may also hold img/
+    - img/ (reading/{scale}/{slug}/img/, answers/{scale}/{slug}/img/): only {kebab}.{webp,jpg,jpeg,png} images,
+      their sidecar {kebab}.json and batch specs *.yaml; no *.preview.* (gitignored);
+      warns when an image is not linked from any Markdown file in the topic folder
     - a slug is unique across scales (practice and reading each);
       reading/{scale}/{slug}/ with the same slug as a practice topic is in the same scale
     - relative Markdown links resolve (root *.md, reading/, practice/, answers/) and never point into workspace/
@@ -51,6 +55,7 @@ RULE_FILES = ("AGENTS.md", "CLAUDE.md")
 INDEX_FILES = ("README.md",) + RULE_FILES
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NUMBERED = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
+IMAGE_EXTS = (".webp", ".jpg", ".jpeg", ".png")
 DATED = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
 SCALES = ("system", "code")  # 規模。足すときはここだけ直す
 TOP_DIRS = {"reading", "practice", "answers", "workspace", "temp", "tools"}
@@ -191,12 +196,15 @@ class Linter:
             if path.is_dir():
                 if path.name == "deliverables":
                     continue
+                if path.name == "img":
+                    self.check_img(path)
+                    continue
                 if path.name == "decisions":
                     for note in self.children(path):
                         if not (note.is_file() and NUMBERED.match(note.name)):
                             self.err(note, 0, "decisions/ に置けるのは NN-{名前}.md だけ")
                     continue
-                self.err(path, 0, "題材フォルダに置けるフォルダは decisions/ と deliverables/ だけ")
+                self.err(path, 0, "題材フォルダに置けるフォルダは decisions/・img/・deliverables/ だけ")
                 continue
             if path.name in ("README.md", "QA.md"):
                 continue
@@ -247,13 +255,44 @@ class Linter:
                 if not (self.root / "practice" / scale / f"{topic.name}.md").exists():
                     self.err(topic, 0, f"規模・フォルダ名は practice/{{scale}}/{{slug}}.md と同じにする（practice/{scale}/{topic.name}.md が無い）")
                 for path in self.children(topic):
+                    if path.is_dir() and path.name == "img":
+                        self.check_img(path)
+                        continue
                     if not (path.is_file() and DATED.match(path.name)):
-                        self.err(path, 0, "answers/{scale}/{slug}/ に置けるのは YYYY-MM-DD-{名前}.md だけ")
+                        self.err(path, 0, "answers/{scale}/{slug}/ に置けるのは YYYY-MM-DD-{名前}.md と img/ だけ")
                         continue
                     if f"]({scale}/{topic.name}/{path.name})" not in index_text:
                         self.err(index, 0, f"{scale}/{topic.name}/{path.name} が一覧に無い")
                     if (data := self.frontmatter(path)) is not None:
                         self.check_keys(path, data, AUTHOR_KEYS)
+
+    def check_img(self, img):
+        """img/ には挿絵・サイドカー JSON・batch の仕様だけ。参照されない画像は警告する。"""
+        topic = img.parent
+        linked = set()
+        for md in topic.rglob("*.md"):
+            for line in md.read_text(encoding="utf-8").splitlines():
+                for target in LINK_RE.findall(INLINE_CODE_RE.sub("", line)):
+                    linked.add((md.parent / unquote(target.split("#", 1)[0])).resolve())
+        images = {p.stem for p in self.children(img) if p.is_file() and p.suffix.lower() in IMAGE_EXTS}
+        for path in self.children(img):
+            if path.is_dir():
+                self.err(path, 0, "img/ の中にフォルダを置かない")
+                continue
+            if ".preview." in path.name:
+                self.err(path, 0, "縮小版 *.preview.* は確認用なのでコミットしない（.gitignore）")
+                continue
+            if path.suffix.lower() in IMAGE_EXTS:
+                if not KEBAB.match(path.stem):
+                    self.err(path, 0, "画像のファイル名は英小文字のケバブケースにする")
+                if path.resolve() not in linked:
+                    self.warn(path, 0, "どの Markdown からも参照されていない画像")
+                continue
+            if path.suffix == ".json" and path.stem in images:
+                continue  # imagegen のサイドカー
+            if path.suffix in (".yaml", ".yml"):
+                continue  # imagegen batch の仕様
+            self.err(path, 0, "img/ に置けるのは画像（.webp・.jpg・.png）・同名のサイドカー .json・batch の仕様 .yaml だけ")
 
     def check_slugs(self):
         """slug は規模をまたいで一意（workspace/{slug}/ が平らなため）。読み物とお題で規模を揃える。"""

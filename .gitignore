@@ -3,3 +3,4 @@ __pycache__/
 .skill-tools/
 workspace/
 **/temp-preview/
+**/img/*.preview.*
