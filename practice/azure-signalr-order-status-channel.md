@@ -1,12 +1,13 @@
 ---
-type: Spotlight
-status: unanswered
-part: Azure SignalR Service
+authors: [seiwan]
+created: 2026-11-26
+updated: 2026-12-06
+focus: Azure SignalR Service
 ---
 
-# 02. 注文ステータスを画面に出す経路
+# 注文ステータスを画面に出す経路
 
-## 動いている状況
+## 状況
 
 EC サイトの注文は、すでに次の形で処理している。
 
@@ -46,7 +47,7 @@ flowchart LR
     BR -->|履歴の再表示| DB
 ```
 
-## 掘る部品
+<details><summary>参考: Azure SignalR Service の資料</summary>
 
 Azure SignalR Service は、注文の状態が変わったことを、開いている客の画面へ押し出す。
 
@@ -158,21 +159,25 @@ Azure SignalR Service は単一リージョンのサービス。リージョン�
 
 - 出典: https://learn.microsoft.com/azure/azure-signalr/howto-network-access-control
 
+</details>
+
 ## 周りの役割
 
 - 注文を受ける API は、仕事をキューへ入れてすぐ受付完了を返す。
 - ワーカーは、在庫と決済のあと、注文の記録を更新する。
 - 客の画面は、開いていれば状態を出し、閉じていれば履歴を読み直す。
 
-## 問題
+<details><summary>考える観点の例</summary>
 
 `resource/overview-and-modes.md` と `resource/reliability-and-network.md` の「メッセージは保存されない」を前提にしてください。
 
-1. 案 A で、次の 3 つをそれぞれどの構成要素が担当しますか? 注文キュー、注文 DB、Azure SignalR Service の役割が重ならないように書いてください
+- 案 A で、次の 3 つをそれぞれどの構成要素が担当しますか? 注文キュー、注文 DB、Azure SignalR Service の役割が重ならないように書いてください
     - ワーカーが落ちても注文の処理が残ること
     - ページを閉じている客が、あとから最新ステータスを見られること
     - ページを開いている客の画面がすぐ変わること
-2. 案 B にした場合、ワーカーが処理の途中で落ちた注文と、そのときブラウザを開いていなかった客の知らせは、どうなりますか? Azure SignalR Service のどの性質からそうなるかを書いてください
-3. 案 C について、この状況なら Azure SignalR Service と Azure Web PubSub のどちらが近いですか? Web PubSub を選ぶ方が自然になる条件も 1 つ書いてください
-4. 「新しいアプリサーバーは持ちたくない」という意見を聞くと、Serverless が候補になります。この状況の「見てよいかの判断」と「ワーカーが DB 更新のあとブラウザへ知らせる」は、Serverless でどう実現しますか? ハブサーバーが必要な Default のままにする理由が残るなら、それも書いてください
-5. スマホと PC の両方に出す、という要件は、接続単位とユーザー単位のどちらで満たしますか?
+- 案 B にした場合、ワーカーが処理の途中で落ちた注文と、そのときブラウザを開いていなかった客の知らせは、どうなりますか? Azure SignalR Service のどの性質からそうなるかを書いてください
+- 案 C について、この状況なら Azure SignalR Service と Azure Web PubSub のどちらが近いですか? Web PubSub を選ぶ方が自然になる条件も 1 つ書いてください
+- 「新しいアプリサーバーは持ちたくない」という意見を聞くと、Serverless が候補になります。この状況の「見てよいかの判断」と「ワーカーが DB 更新のあとブラウザへ知らせる」は、Serverless でどう実現しますか? ハブサーバーが必要な Default のままにする理由が残るなら、それも書いてください
+- スマホと PC の両方に出す、という要件は、接続単位とユーザー単位のどちらで満たしますか?
+
+</details>
