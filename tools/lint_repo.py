@@ -28,7 +28,7 @@ Checks:
       frontmatter authors / created / updated; listed in answers/README.md as {scale}/{slug}/{file};
       the folder may also hold img/
     - img/ (reading/{scale}/{slug}/img/, answers/{scale}/{slug}/img/): only {kebab}.{webp,jpg,jpeg,png} images,
-      their sidecar {kebab}.json and batch specs *.yaml; no *.preview.* (gitignored);
+      and batch specs *.yaml; no imagegen sidecar *.json and no *.preview.* (both gitignored);
       warns when an image is not linked from any Markdown file in the topic folder
     - a slug is unique across scales (practice and reading each);
       reading/{scale}/{slug}/ with the same slug as a practice topic is in the same scale
@@ -267,14 +267,13 @@ class Linter:
                         self.check_keys(path, data, AUTHOR_KEYS)
 
     def check_img(self, img):
-        """img/ には挿絵・サイドカー JSON・batch の仕様だけ。参照されない画像は警告する。"""
+        """img/ には挿絵と batch の仕様だけ。参照されない画像は警告する。"""
         topic = img.parent
         linked = set()
         for md in topic.rglob("*.md"):
             for line in md.read_text(encoding="utf-8").splitlines():
                 for target in LINK_RE.findall(INLINE_CODE_RE.sub("", line)):
                     linked.add((md.parent / unquote(target.split("#", 1)[0])).resolve())
-        images = {p.stem for p in self.children(img) if p.is_file() and p.suffix.lower() in IMAGE_EXTS}
         for path in self.children(img):
             if path.is_dir():
                 self.err(path, 0, "img/ の中にフォルダを置かない")
@@ -288,11 +287,12 @@ class Linter:
                 if path.resolve() not in linked:
                     self.warn(path, 0, "どの Markdown からも参照されていない画像")
                 continue
-            if path.suffix == ".json" and path.stem in images:
-                continue  # imagegen のサイドカー
+            if path.suffix == ".json":
+                self.err(path, 0, "サイドカー .json は手元の絶対パスなどを含むのでコミットしない（.gitignore）")
+                continue
             if path.suffix in (".yaml", ".yml"):
                 continue  # imagegen batch の仕様
-            self.err(path, 0, "img/ に置けるのは画像（.webp・.jpg・.png）・同名のサイドカー .json・batch の仕様 .yaml だけ")
+            self.err(path, 0, "img/ に置けるのは画像（.webp・.jpg・.png）と batch の仕様 .yaml だけ")
 
     def check_slugs(self):
         """slug は規模をまたいで一意（workspace/{slug}/ が平らなため）。読み物とお題で規模を揃える。"""

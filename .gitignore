@@ -4,3 +4,4 @@ __pycache__/
 workspace/
 **/temp-preview/
 **/img/*.preview.*
+**/img/*.json

@@ -97,4 +97,4 @@ concepts・design・leet・zenn の4リポジトリで同じ文面を置く。�
 | 3. 作成者 | `reading/{scale}/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）・`practice/{scale}/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）・`answers/{scale}/{slug}/*.md`（[answers/AGENTS.md](answers/AGENTS.md)）に `authors`・`created`・`updated` |
 | 4. 昇格 | `workspace/{slug}/` → `reading/{scale}/{slug}/`（規模は元のお題と同じ。[design-practice スキル](.claude/skills/design-practice/SKILL.md)）。回答の記録は `workspace/{slug}/answer.md` → `answers/{scale}/{slug}/`（規模は元のお題と同じ）。こちらはコピーをベースに削って最終状態だけを残す（[answers/AGENTS.md](answers/AGENTS.md)） |
 | 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{scale}/{slug}/QA.md` |
-| 6. 図と調査 | 構造は Mermaid。印象を伝える挿絵（imagegen-cli スキルで生成）は `answers/{scale}/{slug}/img/`・`reading/{scale}/{slug}/img/` に置き、Markdown から `![説明](img/{名前}.webp)` で載せる。`practice/` には置かない（挿絵は答えの方向を示し、ネタバレになる） |
+| 6. 図と調査 | 構造は Mermaid。挿絵は既定では作らず、作るのは回答・設計の要点を思い出せる絵だけ（imagegen-cli スキルで生成。[answers/AGENTS.md](answers/AGENTS.md)「挿絵」）。置き場所は `answers/{scale}/{slug}/img/`・`reading/{scale}/{slug}/img/` で、Markdown から `![説明](img/{名前}.webp)` で載せる。`practice/` には置かない（挿絵は答えの方向を示し、ネタバレになる） |

@@ -24,7 +24,7 @@ reading/
 - 規模のフォルダは最初の題材を置くときに作る。slug は system と code をまたいで一意にする。練習のお題から昇格した題材は、元のお題（`practice/{scale}/{slug}.md`）と同じ規模・slug にする。
 - `code/` の読み物の書式（`{軸}.md` の派生など、上の木は system を前提にしている）は、最初の題材を作るときに決めてここに書く。
 - フォルダに置けるのは上の名前だけ。`decisions/`・`QA.md`・派生・`img/`・`deliverables/` は必要になってから作る。
-- 挿絵は本文から `![画像の役割を1文で](img/{名前}.webp)` で載せる。決まりは [answers/AGENTS.md](../answers/AGENTS.md)「挿絵」と同じ（構造は Mermaid、文字を描かせない、`.webp`・圧縮 `.jpg`、縮小版はコミットしない）。
+- 挿絵は本文から `![画像の役割を1文で](img/{名前}.webp)` で載せる。決まりは [answers/AGENTS.md](../answers/AGENTS.md)「挿絵」と同じ（既定は作らない、設計の要点を思い出せる絵だけ、構造は Mermaid、文字を描かせない、`.webp`・圧縮 `.jpg`、サイドカー `.json`・縮小版はコミットしない）。
 - 題材を足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
 
 ## README.md

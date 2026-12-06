@@ -10,8 +10,6 @@ updated: 2026-12-06
 
 ## 回答
 
-![販売開始の瞬間に大勢の人が座席表へ殺到し、残った数席に手が集中している](img/sale-rush.webp)
-
 ### 構成
 
 Web ページから Lambda の API（座席表示・予約・決済）を呼び、座席の状態は DynamoDB に置く。座席表示の読みだけ、Lambda と DynamoDB の間に ElastiCache を挟む。

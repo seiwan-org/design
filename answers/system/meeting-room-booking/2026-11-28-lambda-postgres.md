@@ -10,8 +10,6 @@ updated: 2026-12-06
 
 ## 回答
 
-![時間軸の上に会議室ごとの予約の帯が並び、すでにある帯に重なろうとした新しい帯だけが弾かれている](img/overlapping-bookings.webp)
-
 ### 構成
 
 Web から Lambda の API を呼び、会議室と予約は PostgreSQL に置く。
