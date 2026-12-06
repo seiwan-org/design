@@ -1,0 +1,6 @@
+flowchart LR
+    Client["Client 群<br/>(3万人が同時に開く)"] -->|"GET /messages<br/>(limit=50)"| API["Chat API"]
+    API -->|"1. ZREVRANGE"| RedisCache["ElastiCache Sorted Set<br/>(直近50件キャッシュ / Hit率99%+)"]
+    RedisCache -->|"2. Cache Miss時のみ"| SF["Singleflight<br/>(同一chクエリ統合)"]
+    SF -->|"3. 1リクエストのみ Query"| DDB["DynamoDB Messages<br/>(3,000 RCU 保護)"]
+    DDB -->|"4. ZADD 更新"| RedisCache

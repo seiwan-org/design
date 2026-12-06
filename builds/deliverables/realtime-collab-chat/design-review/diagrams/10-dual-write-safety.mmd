@@ -1,0 +1,9 @@
+flowchart LR
+    API["Chat API"] -->|"1. INCR seq=1042"| RedisSeq["ElastiCache (Counter)"]
+    API -->|"2. PutItem (seq=1042)"| DDB["DynamoDB (Messages)"]
+
+    API -.->|"3a. Fast Path (~20ms) ※クラッシュ時は不発"| PubSub["ElastiCache (Pub/Sub)"]
+    DDB -->|"3b. Safety Net Path (Streams ~300ms)"| Lambda["Streams Worker"] --> PubSub
+
+    PubSub -->|"WebSocket 配信"| Client["受信 Client (channel_id, seq で重複排除)"]
+

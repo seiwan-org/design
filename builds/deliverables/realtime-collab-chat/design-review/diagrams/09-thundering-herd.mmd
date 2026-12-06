@@ -1,0 +1,10 @@
+flowchart TD
+    subgraph CaseA["ケースA: 計画停止 (デプロイ / スケールイン)"]
+        direction LR
+        A1["1. SIGTERM 受信 (stopTimeout=90s)"] --> A2["2. system.reconnect 送信 (jitter 45s)"] --> A3["3. 旧接続維持のまま秒間830接続ずつ移行 (/sync 不要)"]
+    end
+
+    subgraph CaseB["ケースB: 突発クラッシュ (OOM / AZ障害)"]
+        direction LR
+        B1["1. TCP 切断検知"] --> B2["2. 初回 Jitter 待機 (1〜15s)"] --> B3["3. 60秒未満は /sync スキップ (表示中chのみ after_seq 取得)"]
+    end

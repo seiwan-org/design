@@ -1,0 +1,35 @@
+flowchart LR
+    Client["Client (PC / Mobile)"]
+
+    subgraph Edge["Edge / Load Balancer"]
+        ALB_WS["ALB / NLB (WS)"]
+        ALB_API["ALB (REST)"]
+        CF["CloudFront"]
+    end
+
+    subgraph Compute["Amazon ECS (Fargate) / Lambda"]
+        WSGW["WS Gateway (30〜50 tasks)"]
+        ChatAPI["Chat / Channel API"]
+        Worker["Async Worker (Lambda)"]
+    end
+
+    subgraph Data["Data & Messaging"]
+        Redis["ElastiCache (INCR / PubSub / Presence)"]
+        DDB["DynamoDB (Messages / ReadState)"]
+        SQS["SQS (Large Fanout)"]
+        S3["S3 (Files)"]
+        SNS["SNS (Mobile Push)"]
+    end
+
+    Client -->|"1. WebSocket (150万接続)"| ALB_WS --> WSGW
+    Client -->|"2. HTTPS REST"| ALB_API --> ChatAPI
+    Client -->|"3. Presigned PUT / CDN GET"| CF --> S3
+
+    ChatAPI -->|"① INCR seq / ③ Publish"| Redis
+    ChatAPI -->|"② PutItem"| DDB
+    Redis <-->|"Subscribe / Presence"| WSGW
+
+    DDB -->|"Streams"| Worker
+    Worker --> SQS -->|"大規模配信"| Redis
+    Worker -->|"オフライン通知"| SNS
+

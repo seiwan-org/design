@@ -1,0 +1,9 @@
+flowchart LR
+    CH["<b>Channels</b><br/>PK: workspace_id<br/>SK: channel_id<br/>last_seq, is_large"]
+    MSG["<b>Messages</b><br/>PK: channel_id<br/>SK: seq (1, 2, ...)<br/>content, reply_count"]
+    TR["<b>ThreadReplies</b><br/>PK: channel_id#parent_seq<br/>SK: reply_seq<br/>content"]
+    MEM["<b>ChannelMemberships</b><br/>PK: user_id / SK: channel_id<br/>GSI1: channel_id -> user_id<br/>last_read_seq, mention_count"]
+
+    CH -->|"1 : N"| MSG
+    MSG -->|"1 : N"| TR
+    CH -->|"1 : N (GSI1)"| MEM
