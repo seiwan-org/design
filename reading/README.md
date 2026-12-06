@@ -9,6 +9,7 @@
 | [EC の共有 DB 権限設計](system/ec-shared-db-roles/README.md) | モノリスから分割を始めた EC サイト。 | — |
 | [社内ドキュメント RAG チャット](system/internal-rag-chat/README.md) | 社員が自然言語で質問すると、社内ドキュメントを検索し、根拠付きで回答するチャットサービス。 | — |
 | [IoT テレメトリ](system/iot-telemetry/README.md) | 工場のセンサーなど 50 万台のデバイスが 1 分ごとに計測値を送る。 | — |
+| [ライブチケット販売サービス](system/live-ticket-sales/README.md) | 1万席の座席指定チケットを、販売開始に殺到する10万人へ売る。 | — |
 | [ライブ文字起こし](system/live-transcript/README.md) | オンライン会議の発言を、話している途中から文字で見せる。 | — |
 | [記事メディアの読み取り分散](system/media-read-replicas/README.md) | 記事の閲覧・コメント・編集部の入稿を持つメディア。 | — |
 | [ホームタイムライン](system/news-feed/README.md) | 短いテキストを投稿すると、フォローしている人のホームに新しい順で並ぶ。 | aws |
