@@ -13,3 +13,4 @@
 | お題 | 回答 | 書いた人 |
 | --- | --- | --- |
 | [ライブチケット販売サービス](../practice/system/live-ticket-sales.md) | [Lambda + DynamoDB、座席範囲ごとのキャッシュ](system/live-ticket-sales/2026-11-21-lambda-dynamodb.md) | seiwan |
+| [アンケート回答者への抽選と当選通知](../practice/system/survey-lottery.md) | [受付と毎時の抽選バッチを分ける（Lambda + RDS + SES）](system/survey-lottery/2026-11-21-hourly-batch.md) | se4ki6 |
