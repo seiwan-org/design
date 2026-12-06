@@ -3,26 +3,28 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
-"""Lint the layout rules of this repository (reading/ and practice/).
+"""Lint the layout rules of this repository (reading/, practice/ and answers/).
 
 Usage:
     uv run tools/lint_repo.py [--strict]
 
-The rules are copied from AGENTS.md, reading/AGENTS.md and practice/AGENTS.md.
+The rules are copied from AGENTS.md, reading/AGENTS.md, practice/AGENTS.md and answers/AGENTS.md.
 Those files are the source of truth: when a rule changes there, change this script too.
 
 Checks:
-    - root / reading / practice have AGENTS.md and CLAUDE.md; CLAUDE.md is only `@./AGENTS.md`
+    - root / reading / practice / answers have AGENTS.md and CLAUDE.md; CLAUDE.md is only `@./AGENTS.md`
     - the first line of the root AGENTS.md links README.md
     - no AGENTS.md / CLAUDE.md below reading/{slug}/
-    - top folders are only reading / practice / workspace / temp / tools (+ dot folders)
+    - top folders are only reading / practice / answers / workspace / temp / tools (+ dot folders)
     - workspace/ is not tracked by git (`git ls-files workspace` is empty)
     - reading/{slug}/: kebab-case name; holds README.md, NN-{name}.md (at least one), {axis}.md,
       QA.md, decisions/NN-{name}.md and deliverables/ only;
       README.md frontmatter authors / created / updated; listed in reading/README.md
     - practice/{slug}.md: kebab-case name; frontmatter authors / created / updated (focus optional);
-      no learner answer section; listed in practice/README.md
-    - relative Markdown links resolve (root *.md, reading/, practice/) and never point into workspace/
+      no learner answer section; listed in practice/README.md; never links into answers/
+    - answers/{slug}/{YYYY-MM-DD}-{name}.md: {slug} matches practice/{slug}.md;
+      frontmatter authors / created / updated; listed in answers/README.md
+    - relative Markdown links resolve (root *.md, reading/, practice/, answers/) and never point into workspace/
 
 `workspace/`, `temp/` and `.claude/` are not checked.
 Problems are printed as `path:line: message`.
@@ -45,7 +47,8 @@ RULE_FILES = ("AGENTS.md", "CLAUDE.md")
 INDEX_FILES = ("README.md",) + RULE_FILES
 KEBAB = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 NUMBERED = re.compile(r"^\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
-TOP_DIRS = {"reading", "practice", "workspace", "temp", "tools"}
+DATED = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$")
+TOP_DIRS = {"reading", "practice", "answers", "workspace", "temp", "tools"}
 AUTHOR_KEYS = ("authors", "created", "updated")
 ANSWER_HEADINGS = re.compile(r"^#{1,6} *(学習者の答え|回答欄|AI フィードバック)", re.M)
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -106,7 +109,7 @@ class Linter:
     def check_rule_files(self):
         if not (self.root / "README.md").exists():
             self.err(self.root, 0, "必須ファイル README.md が無い")
-        for folder in (self.root, self.root / "reading", self.root / "practice"):
+        for folder in (self.root, self.root / "reading", self.root / "practice", self.root / "answers"):
             for name in RULE_FILES:
                 if not (folder / name).exists():
                     self.err(folder, 0, f"必須ファイル {name} が無い")
@@ -119,8 +122,9 @@ class Linter:
             if not lines or "](README.md)" not in lines[0]:
                 self.err(agents, 1, "AGENTS.md の冒頭の行で README.md を指す（共通ベースライン 1）")
         for name in RULE_FILES:
-            for path in sorted((self.root / "reading").glob(f"*/**/{name}")):
-                self.err(path, 0, f"{name} はルート・reading/・practice/ にだけ置く")
+            for top in ("reading", "answers"):
+                for path in sorted((self.root / top).glob(f"*/**/{name}")):
+                    self.err(path, 0, f"{name} はルート・reading/・practice/・answers/ にだけ置く")
 
     def check_top(self):
         for path in self.children(self.root):
@@ -206,10 +210,31 @@ class Linter:
             if m := ANSWER_HEADINGS.search(path.read_text(encoding="utf-8")):
                 self.err(path, 0, f"お題に回答欄を置かない（workspace/ に書く）: {m.group(0).strip()}")
 
+    def check_answers(self):
+        answers = self.root / "answers"
+        index, index_text = self.index_text(answers)
+        for topic in self.children(answers):
+            if topic.is_file():
+                if topic.name not in INDEX_FILES:
+                    self.err(topic, 0, "answers/ 直下には README.md・AGENTS.md・CLAUDE.md とお題ごとのフォルダだけを置く")
+                continue
+            if not (self.root / "practice" / f"{topic.name}.md").exists():
+                self.err(topic, 0, f"フォルダ名は practice/{{slug}}.md と同じにする（practice/{topic.name}.md が無い）")
+            for path in self.children(topic):
+                if not (path.is_file() and DATED.match(path.name)):
+                    self.err(path, 0, "answers/{slug}/ に置けるのは YYYY-MM-DD-{名前}.md だけ")
+                    continue
+                if f"]({topic.name}/{path.name})" not in index_text:
+                    self.err(index, 0, f"{topic.name}/{path.name} が一覧に無い")
+                if (data := self.frontmatter(path)) is not None:
+                    self.check_keys(path, data, AUTHOR_KEYS)
+
     def check_links(self):
         workspace = (self.root / "workspace").resolve()
+        answers = (self.root / "answers").resolve()
+        practice = (self.root / "practice").resolve()
         files = sorted(self.root.glob("*.md"))
-        for top in ("reading", "practice"):
+        for top in ("reading", "practice", "answers"):
             files += sorted((self.root / top).rglob("*.md"))
         for path in files:
             in_fence = False
@@ -225,6 +250,8 @@ class Linter:
                     resolved = (path.parent / unquote(target.split("#", 1)[0])).resolve()
                     if resolved == workspace or workspace in resolved.parents:
                         self.err(path, no, f"workspace/ は Git 外なのでリンクしない: {target}")
+                    elif practice in path.resolve().parents and (resolved == answers or answers in resolved.parents):
+                        self.err(path, no, f"practice/ から answers/ へリンクしない（ネタバレになる）: {target}")
                     elif not resolved.exists():
                         self.err(path, no, f"リンク切れ: {target}")
 
@@ -236,6 +263,8 @@ class Linter:
             self.check_reading()
         if (self.root / "practice").is_dir():
             self.check_practice()
+        if (self.root / "answers").is_dir():
+            self.check_answers()
         self.check_links()
 
 

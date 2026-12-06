@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | [reading/](reading/README.md) | 読み物。完成した設計と、その設計判断・質問と回答 | 管理する |
 | [practice/](practice/README.md) | 練習のお題。状況・要件・規模だけ | 管理する |
+| [answers/](answers/README.md) | 共有・記録したい回答。最終状態と振り返りだけ | 管理する |
 | `workspace/` | 各自の回答と AI のフィードバック、調べたメモ | 管理しない（`.gitignore`） |
 
 技術そのもの（Redis の仕組み、CAP 定理など）の解説はここに置かず、concepts リポジトリの `knowledge/` に書く。理由: 技術の概念の解説は concepts の役割で、design はシステム設計に絞る。
@@ -23,6 +24,7 @@
 | 読み物を書く・質問に答える | [reading/AGENTS.md](reading/AGENTS.md) |
 | お題を作る | [practice/AGENTS.md](practice/AGENTS.md) |
 | 回答にフィードバックする・追加課題を出す・読み物へ昇格する | [design-practice スキル](.claude/skills/design-practice/SKILL.md) |
+| 回答を共有する（`answers/` へ移す） | [answers/AGENTS.md](answers/AGENTS.md)、[design-practice スキル](.claude/skills/design-practice/SKILL.md) |
 | 発表資料（pptx）を作る | [marp-deck スキル](.claude/skills/marp-deck/SKILL.md)（依頼されたときだけ） |
 
 ## workspace/（Git 外の作業場）
@@ -30,7 +32,7 @@
 - `workspace/{slug}/` に1お題1フォルダ。`{slug}` は `practice/{slug}.md` と同じにする。
   - `answer.md` — 学習者の自由形式の回答。末尾の「AI フィードバック」欄に、AI が日付見出しで追記する
   - それ以外（`notes.md` など）は形式自由。調べたこと、途中の図など
-- Git 管理のファイル（`reading/`・`practice/`・README など）から `workspace/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。
+- Git 管理のファイル（`reading/`・`practice/`・`answers/`・README など）から `workspace/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。
 - `workspace/` のファイルは依頼がない限り消さない。昇格した後も残す。
 
 ## 不変条件
@@ -38,12 +40,13 @@
 残すルールはこの2つだけ。回答の型・設問への番号付き回答・status 管理は持たない。理由: 回答指針が細かいと、解くこと自体が負担になる。
 
 - **AI は頼まれるまで模範解答を書かない。** お題にも、フィードバックにも、答えそのものを先に書かない。ヒント・問い・反例・追加課題の形で返す。理由: 自分で考える前に答えが見えると、練習にならない。
-- **学習者の文面は書き換えない。** フィードバックは末尾の欄へ日付見出しで追記する（共通ベースライン 5）。理由: 考えた跡とフィードバックの履歴を残す。
+- **学習者の文面は書き換えない。** フィードバックは末尾の欄へ日付見出しで追記する（共通ベースライン 5）。理由: 考えた跡とフィードバックの履歴を残す。`answers/` へ移すときは削って整えるが、学習者が書いていない設計は足さない（[answers/AGENTS.md](answers/AGENTS.md)）。
 
 ## 書いた後に更新するもの
 
 - 読み物を足した → [reading/README.md](reading/README.md) の一覧
 - お題を足した → [practice/README.md](practice/README.md) の一覧
+- 回答を共有した → [answers/README.md](answers/README.md) の一覧
 - 作業の最後に `just lint`（共通ベースライン 7）
 
 ## ガードレール
@@ -74,9 +77,9 @@ concepts・design・leet の3リポジトリで同じ文面を置く。変える
 
 | 項目 | design での扱い |
 | --- | --- |
-| 2. 共有物 | `reading/`・`practice/` |
+| 2. 共有物 | `reading/`・`practice/`・`answers/` |
 | 2. 個人の作業場 | `workspace/`（`.gitignore`。フィードバックもここに書くので Git に入らない） |
 | 2. `temp/` | 参照用の持ち込み置き場・生成物。編集しない |
-| 3. 作成者 | `reading/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）と `practice/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）に `authors`・`created`・`updated` |
-| 4. 昇格 | `workspace/{slug}/` → `reading/{slug}/`（[design-practice スキル](.claude/skills/design-practice/SKILL.md)） |
+| 3. 作成者 | `reading/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）・`practice/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）・`answers/{slug}/*.md`（[answers/AGENTS.md](answers/AGENTS.md)）に `authors`・`created`・`updated` |
+| 4. 昇格 | `workspace/{slug}/` → `reading/{slug}/`（[design-practice スキル](.claude/skills/design-practice/SKILL.md)）。回答の記録は `workspace/{slug}/answer.md` → `answers/{slug}/`。こちらはコピーをベースに削って最終状態だけを残す（[answers/AGENTS.md](answers/AGENTS.md)） |
 | 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{slug}/QA.md` |
