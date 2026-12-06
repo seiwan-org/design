@@ -2,18 +2,18 @@
   "path": "/Users/seiwan/C/engineer-learn/design/answers/system/live-ticket-sales/img/sale-rush.webp",
   "width": 1360,
   "height": 768,
-  "bytes": 93882,
+  "bytes": 91524,
   "format": "webp",
   "provider": "openai",
   "model": "gpt-image-2.5-flare",
-  "cost_usd": 0.00819,
+  "cost_usd": 0.0083,
   "tokens_estimate": 1372,
   "token_tier": "high",
   "preview": "/Users/seiwan/C/engineer-learn/design/answers/system/live-ticket-sales/img/sale-rush.preview.jpg",
   "preview_size": "768x434",
   "preview_tokens_estimate": 448,
   "cost_basis": "usage",
-  "prompt": "Flat vector illustration, calm navy and coral palette, generous whitespace, no text, no letters, no numbers. A huge crowd of small people rushing toward a theater seating chart at the moment ticket sales open. Most seats are already filled in; a few seats glow coral with a small hourglass floating above each one, meaning they are temporarily held. One empty seat is being reached by two hands at once, and a shield blocks one of the hands. Wide composition, clean shapes.",
+  "prompt": "Flat vector illustration, calm navy and coral palette, off-white background, generous whitespace, no outlines, no text, no letters, no numbers, no icons or symbols. A huge crowd of small people rushing from the left toward a large theater seating chart on the right, at the very moment ticket sales open. Most seats are already filled in navy; only a few empty seats remain, glowing softly in coral, and many people in the crowd are reaching toward those same few seats. Every person has a complete body with arms attached; no floating hands. Wide composition, clean simple shapes.",
   "options": {
     "quality": "medium",
     "size": null,
@@ -41,19 +41,19 @@
   "model_text": null,
   "usage": [
     {
-      "input_tokens": 102,
+      "input_tokens": 123,
       "input_tokens_details": {
         "image_tokens": 0,
-        "text_tokens": 102
+        "text_tokens": 123
       },
       "output_tokens": 256,
       "output_tokens_details": {
         "image_tokens": 256,
         "text_tokens": 0
       },
-      "total_tokens": 358
+      "total_tokens": 379
     }
   ],
-  "created_at": "2026-12-06T13:50:53+00:00",
+  "created_at": "2026-12-06T14:03:26+00:00",
   "imagegen_version": "0.2.1"
 }
