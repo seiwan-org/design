@@ -1,0 +1,59 @@
+{
+  "path": "/Users/seiwan/C/engineer-learn/design/answers/system/meeting-room-booking/img/overlapping-bookings.webp",
+  "width": 1360,
+  "height": 768,
+  "bytes": 13202,
+  "format": "webp",
+  "provider": "openai",
+  "model": "gpt-image-2.5-flare",
+  "cost_usd": 0.0083,
+  "tokens_estimate": 1372,
+  "token_tier": "high",
+  "preview": "/Users/seiwan/C/engineer-learn/design/answers/system/meeting-room-booking/img/overlapping-bookings.preview.jpg",
+  "preview_size": "768x434",
+  "preview_tokens_estimate": 448,
+  "cost_basis": "usage",
+  "prompt": "Flat vector illustration, calm navy and coral palette, generous whitespace, no text, no letters, no numbers. A wide horizontal timeline runs left to right across several parallel lanes, each lane representing a different meeting room marked by a small simple door icon at its left end. Rounded colored bars sit on the lanes as reservations, some lanes with bars touching end to end without gaps. On one lane, a new coral bar is trying to slide onto a spot that overlaps an existing navy bar, and it is being bounced back with a small blocking shield between them. Clean shapes, wide composition.",
+  "options": {
+    "quality": "medium",
+    "size": null,
+    "aspect": "16:9",
+    "resolution": null,
+    "background": null,
+    "compression": 80,
+    "fit": "none",
+    "pad_color": null,
+    "n": 1,
+    "params": {},
+    "refs": [],
+    "mask": null,
+    "index": 1
+  },
+  "request": {
+    "model": "gpt-image-2.5-flare",
+    "n": 1,
+    "size": "1360x768",
+    "output_format": "webp",
+    "quality": "medium",
+    "output_compression": 80
+  },
+  "revised_prompt": null,
+  "model_text": null,
+  "usage": [
+    {
+      "input_tokens": 123,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 123
+      },
+      "output_tokens": 256,
+      "output_tokens_details": {
+        "image_tokens": 256,
+        "text_tokens": 0
+      },
+      "total_tokens": 379
+    }
+  ],
+  "created_at": "2026-12-06T13:59:07+00:00",
+  "imagegen_version": "0.2.1"
+}
