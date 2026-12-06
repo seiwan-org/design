@@ -6,5 +6,7 @@
 
 ## 回答
 
+回答は `{scale}/{slug}/{YYYY-MM-DD}-{名前}.md`（`{scale}` は `system` か `code`。お題と同じ規模）に置く。行を足すときは「お題」に `../practice/{scale}/{slug}.md`、「回答」に `{scale}/{slug}/{YYYY-MM-DD}-{名前}.md` へのリンクを書き、規模ごとの節（`### system`・`### code`）に分ける。節は最初の回答を足すときに作る。
+
 | お題 | 回答 | 書いた人 |
 | --- | --- | --- |

@@ -6,8 +6,9 @@
 
 ## 置き方
 
-- 1お題1ファイル `practice/{slug}.md`。`{slug}` は英小文字のケバブケースで、`workspace/{slug}/` と同じ名前にする。
-- お題を足したら [README.md](README.md) の一覧に1行足す。
+- 1お題1ファイル `practice/{scale}/{slug}.md`。`{scale}` は規模で `system` か `code`。規模のフォルダは最初のお題を置くときに作る。
+- `{slug}` は英小文字のケバブケースで、`workspace/{slug}/` と同じ名前にする。`workspace/` は規模で分けないので、slug は system と code をまたいで一意にする。
+- お題を足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
 
 ## frontmatter
 

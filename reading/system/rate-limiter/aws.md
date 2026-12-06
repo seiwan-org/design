@@ -24,7 +24,7 @@
 
 ### 関連
 
-- 外部プロバイダ側のレート制限を含む通知配信(練習のお題): [通知配信システムの設計](../../practice/queue-notification.md)
+- 外部プロバイダ側のレート制限を含む通知配信(練習のお題): [通知配信システムの設計](../../../practice/system/queue-notification.md)
 
 ## 差分
 

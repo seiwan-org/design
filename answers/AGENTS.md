@@ -6,9 +6,9 @@
 
 ## 置き方
 
-- `answers/{slug}/{YYYY-MM-DD}-{名前}.md`。`{slug}` は `practice/{slug}.md` と同じにする。`{名前}` は英小文字のケバブケースで、回答の中身を表す（例: `2026-12-06-baseline.md`、`2026-12-20-10x-scale.md`）。日付は共有した日。
+- `answers/{scale}/{slug}/{YYYY-MM-DD}-{名前}.md`。`{scale}`・`{slug}` は元のお題 `practice/{scale}/{slug}.md` と同じにする（規模のフォルダは最初の回答を置くときに作る）。`{名前}` は英小文字のケバブケースで、回答の中身を表す（例: `2026-12-06-baseline.md`、`2026-12-20-10x-scale.md`）。日付は共有した日。
 - 人の名前でファイルやフォルダを分けない。誰が書いたかは frontmatter の `authors` に書く（共通ベースライン 3）。
-- 足したら [README.md](README.md) の一覧に1行足す。
+- 足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
 
 ## frontmatter
 
@@ -25,7 +25,7 @@ updated: 2026-12-06
 ```markdown
 # {お題名}
 
-お題: [{お題名}](../../practice/{slug}.md)
+お題: [{お題名}](../../../practice/{scale}/{slug}.md)
 
 ## 回答
 

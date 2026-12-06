@@ -8,19 +8,21 @@
 
 ```text
 reading/
-├── README.md                # 一覧（題材・一言・派生）
-└── {slug}/                  # 英小文字のケバブケース
-    ├── README.md            # frontmatter・題材の一言・目次
-    ├── 01-design.md         # 完成した設計の本文。分けるときは NN-{名前}.md で続ける
-    ├── {軸}.md              # 派生（例: aws.md）。基本との差分だけ
-    ├── decisions/           # 設計判断の記録
-    │   └── NN-{名前}.md
-    ├── QA.md                # 質問と回答
-    └── deliverables/        # 発表資料（marp-deck スキル）
+├── README.md                    # 一覧（規模ごとの節に、題材・一言・派生）
+└── {scale}/                     # 規模。system か code
+    └── {slug}/                  # 英小文字のケバブケース
+        ├── README.md            # frontmatter・題材の一言・目次
+        ├── 01-design.md         # 完成した設計の本文。分けるときは NN-{名前}.md で続ける
+        ├── {軸}.md              # 派生（例: aws.md）。基本との差分だけ
+        ├── decisions/           # 設計判断の記録
+        │   └── NN-{名前}.md
+        ├── QA.md                # 質問と回答
+        └── deliverables/        # 発表資料（marp-deck スキル）
 ```
 
+- 規模のフォルダは最初の題材を置くときに作る。slug は system と code をまたいで一意にする。練習のお題から昇格した題材は、元のお題（`practice/{scale}/{slug}.md`）と同じ規模・slug にする。
 - フォルダに置けるのは上の名前だけ。`decisions/`・`QA.md`・派生・`deliverables/` は必要になってから作る。
-- 題材を足したら [README.md](README.md) の一覧に1行足す。
+- 題材を足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
 
 ## README.md
 

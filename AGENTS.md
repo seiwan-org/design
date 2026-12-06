@@ -29,7 +29,7 @@
 
 ## workspace/（Git 外の作業場）
 
-- `workspace/{slug}/` に1お題1フォルダ。`{slug}` は `practice/{slug}.md` と同じにする。
+- `workspace/{slug}/` に1お題1フォルダ。`{slug}` は `practice/{scale}/{slug}.md` の `{slug}` と同じにする（`{scale}` は `system` か `code`）。`workspace/` は規模で分けない。そのため slug は system と code をまたいで一意にする（`just lint` で検査する）。
   - `answer.md` — 学習者の自由形式の回答。末尾の「AI フィードバック」欄に、AI が日付見出しで追記する
   - それ以外（`notes.md` など）は形式自由。調べたこと、途中の図など
 - Git 管理のファイル（`reading/`・`practice/`・`answers/`・README など）から `workspace/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。
@@ -44,9 +44,9 @@
 
 ## 書いた後に更新するもの
 
-- 読み物を足した → [reading/README.md](reading/README.md) の一覧
-- お題を足した → [practice/README.md](practice/README.md) の一覧
-- 回答を共有した → [answers/README.md](answers/README.md) の一覧
+- 読み物を足した → [reading/README.md](reading/README.md) の一覧の、該当する規模の節
+- お題を足した → [practice/README.md](practice/README.md) の一覧の、該当する規模の節
+- 回答を共有した → [answers/README.md](answers/README.md) の一覧の、該当する規模の節
 - 作業の最後に `just lint`（共通ベースライン 7）
 
 ## ガードレール
@@ -77,9 +77,9 @@ concepts・design・leet の3リポジトリで同じ文面を置く。変える
 
 | 項目 | design での扱い |
 | --- | --- |
-| 2. 共有物 | `reading/`・`practice/`・`answers/` |
+| 2. 共有物 | `reading/`・`practice/`・`answers/`。どれも中を規模 `{scale}/`（`system/`・`code/`）で分ける |
 | 2. 個人の作業場 | `workspace/`（`.gitignore`。フィードバックもここに書くので Git に入らない） |
 | 2. `temp/` | 参照用の持ち込み置き場・生成物。編集しない |
-| 3. 作成者 | `reading/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）・`practice/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）・`answers/{slug}/*.md`（[answers/AGENTS.md](answers/AGENTS.md)）に `authors`・`created`・`updated` |
-| 4. 昇格 | `workspace/{slug}/` → `reading/{slug}/`（[design-practice スキル](.claude/skills/design-practice/SKILL.md)）。回答の記録は `workspace/{slug}/answer.md` → `answers/{slug}/`。こちらはコピーをベースに削って最終状態だけを残す（[answers/AGENTS.md](answers/AGENTS.md)） |
-| 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{slug}/QA.md` |
+| 3. 作成者 | `reading/{scale}/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）・`practice/{scale}/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）・`answers/{scale}/{slug}/*.md`（[answers/AGENTS.md](answers/AGENTS.md)）に `authors`・`created`・`updated` |
+| 4. 昇格 | `workspace/{slug}/` → `reading/{scale}/{slug}/`（規模は元のお題と同じ。[design-practice スキル](.claude/skills/design-practice/SKILL.md)）。回答の記録は `workspace/{slug}/answer.md` → `answers/{scale}/{slug}/`（規模は元のお題と同じ）。こちらはコピーをベースに削って最終状態だけを残す（[answers/AGENTS.md](answers/AGENTS.md)） |
+| 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{scale}/{slug}/QA.md` |
