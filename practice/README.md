@@ -25,6 +25,7 @@
 | [会議室予約](system/meeting-room-booking.md) | 社内向けの、会議室を予約する Web アプリを作る。 | — |
 | [通知配信システムの設計(キュー中級〜上級)](system/queue-notification.md) | あるSaaSで、ユーザーへの通知(メール/プッシュ/SMS)を送る基盤を作る。 | — |
 | [アンケート回答者への抽選と当選通知](system/survey-lottery.md) | 商品のキャンペーンで、Web のアンケートフォームを公開する。 | — |
+| [ユーザーの権限管理画面](system/user-role-admin.md) | 社内向けの Web アプリに、ログインと、管理者がユーザーの権限を変える画面を作る。 | — |
 | [1対1音声通話サービスの設計(初級)](system/voice-call-basic.md) | スマホ向けのメッセージアプリに、友だち同士で1対1の音声通話ができる機能を追加したい。 | — |
 
 ### code

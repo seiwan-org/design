@@ -1,0 +1,59 @@
+{
+  "path": "/Users/seiwan/C/engineer-learn/design/answers/system/user-role-admin/img/second-tab-blocked.webp",
+  "width": 1360,
+  "height": 768,
+  "bytes": 21742,
+  "format": "webp",
+  "provider": "openai",
+  "model": "gpt-image-2.5-flare",
+  "cost_usd": 0.0083,
+  "tokens_estimate": 1372,
+  "token_tier": "high",
+  "preview": "/Users/seiwan/C/engineer-learn/design/answers/system/user-role-admin/img/second-tab-blocked.preview.jpg",
+  "preview_size": "768x434",
+  "preview_tokens_estimate": 448,
+  "cost_basis": "usage",
+  "prompt": "Flat vector illustration, calm navy and coral palette, generous whitespace, no text, no letters, no numbers. A large simplified browser window with two tabs side by side at the top. Under the first tab, one person in navy stands relaxed beside an open padlock, already signed in. Under the second tab, a different person in coral approaches a small door, and the door is closed in front of them with a gentle stop gesture from a shield. A small hourglass floats near the first person, hinting that the signed-in state lasts for a while. Clean shapes, wide composition.",
+  "options": {
+    "quality": "medium",
+    "size": null,
+    "aspect": "16:9",
+    "resolution": null,
+    "background": null,
+    "compression": 80,
+    "fit": "none",
+    "pad_color": null,
+    "n": 1,
+    "params": {},
+    "refs": [],
+    "mask": null,
+    "index": 1
+  },
+  "request": {
+    "model": "gpt-image-2.5-flare",
+    "n": 1,
+    "size": "1360x768",
+    "output_format": "webp",
+    "quality": "medium",
+    "output_compression": 80
+  },
+  "revised_prompt": null,
+  "model_text": null,
+  "usage": [
+    {
+      "input_tokens": 125,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 125
+      },
+      "output_tokens": 256,
+      "output_tokens_details": {
+        "image_tokens": 256,
+        "text_tokens": 0
+      },
+      "total_tokens": 381
+    }
+  ],
+  "created_at": "2026-12-06T14:00:32+00:00",
+  "imagegen_version": "0.2.1"
+}
