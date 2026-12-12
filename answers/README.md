@@ -16,3 +16,4 @@
 | [アンケート回答者への抽選と当選通知](../practice/system/survey-lottery.md) | [受付と毎時の抽選バッチを分ける（Lambda + RDS + SES）](system/survey-lottery/2026-11-21-hourly-batch.md) | se4ki6 |
 | [会議室予約](../practice/system/meeting-room-booking.md) | [Lambda + PostgreSQL、room_id・start・end のインデックス](system/meeting-room-booking/2026-11-28-lambda-postgres.md) | seiwan |
 | [ユーザーの権限管理画面](../practice/system/user-role-admin.md) | [改ざんできない Cookie と DB でのセッション確認（API Gateway + Lambda）](system/user-role-admin/2026-11-28-cookie-session.md) | se4ki6 |
+| [友だち申請](../practice/system/friend-request.md) | [RDB（RDS）と申請・友だちテーブルの複合インデックス](system/friend-request/2026-12-12-rdb-index.md) | se4ki6 |
