@@ -19,6 +19,7 @@
 | [Azure VNet・Subnet設計と閉域化(初級)](system/azure-vnet-private-network.md) | ある企業の社内向け経費精算システムを Azure に構築する。 | — |
 | [ECカートシステムの設計(中級〜上級)](system/ec-cart.md) | 中規模のECサイト(登録会員 1,000万人、商品 SKU 500万点)で、カート機能をリニューアルする。 | — |
 | [EC 注文処理（イベント駆動マイクロサービス）](system/ec-order-processing.md) | EC サイトの注文確定から決済・在庫引当・出荷指示までを、サービス間のイベント連携で処理するバックエンド。 | — |
+| [友だち申請](system/friend-request.md) | メッセージアプリに、ほかのユーザーを探して友だちになる機能を作る。 | — |
 | [ライブチケット販売サービス](system/live-ticket-sales.md) | 人気アーティストの公演も扱う、座席指定のライブチケット販売サービスを作る。 | — |
 | [注文イベント配信をKafkaで組む(Kafka初級)](system/kafka-order-events.md) | フードデリバリーサービス「はやメシ」では、注文の状態が変わるたびに 注文イベントを発行し、複数のサービスが受け取る。 | — |
 | [注文イベントを「確実に出して、正しく反映する」(Kafka中級)](system/kafka-outbox-read-model.md) | フードデリバリーサービス「はやメシ」では、前回の設計どおり注文イベントを Kafka で配信し始めた。 | — |
