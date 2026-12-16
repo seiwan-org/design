@@ -6,7 +6,7 @@ updated: 2026-12-06
 
 # ユーザーの権限管理画面
 
-お題: [ユーザーの権限管理画面](../../../practice/system/user-role-admin.md)
+お題: [ユーザーの権限管理画面](../../../../practice/platform/access-control/user-role-admin.md)
 
 > 補足（AI）: 元の回答は手書き風の構成図1枚だった。黒・橙・青の書き込みを回答として文章と Mermaid に起こし、赤の書き込みは後から付いた講評とみなして振り返りに回した。
 

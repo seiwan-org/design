@@ -55,7 +55,7 @@ curated/                (コンテナーのルート "/")
 
 Azure Storage は、分析用のフォルダとファイルを預かり、誰が読めるかを分ける。
 
-機能の一覧は [azure-storage-private-endpoint-lockdown.md](azure-storage-private-endpoint-lockdown.md) にある。
+機能の一覧は [azure-storage-private-endpoint-lockdown.md](../network/azure-storage-private-endpoint-lockdown.md) にある。
 
 </details>
 

@@ -26,7 +26,7 @@
 ### 関連
 
 - [base](01-design.md)
-- [url-shortener の AWS 版](../url-shortener/aws.md): DynamoDB・ElastiCache・SQS + Lambda の基本と AZ 配置はこちらで扱った
+- [url-shortener の AWS 版](../../modeling/url-shortener/aws.md): DynamoDB・ElastiCache・SQS + Lambda の基本と AZ 配置はこちらで扱った
 
 ## 差分
 

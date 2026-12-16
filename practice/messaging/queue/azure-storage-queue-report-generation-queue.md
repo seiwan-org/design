@@ -69,7 +69,7 @@ Azure Storage Queue は、レポート生成のジョブを預かり、ワーカ
 | 機能 | 論点 | シナリオ |
 | --- | --- | --- |
 | 認証・認可 | アカウントキー、SAS(保存されたアクセスポリシー)、Entra ID RBAC、マネージド ID | - |
-| ネットワーク | ストレージファイアウォール、Private Endpoint | [azure-storage/01](azure-storage-private-endpoint-lockdown.md)(アカウント共通の話として) |
+| ネットワーク | ストレージファイアウォール、Private Endpoint | [azure-storage/01](../../platform/network/azure-storage-private-endpoint-lockdown.md)(アカウント共通の話として) |
 | 冗長性 | LRS / ZRS / GRS / GZRS、フェイルオーバー時のキューの扱い | - |
 | 監視 | キューの長さ(概算)、最古メッセージの滞留時間、Storage のメトリクス・診断ログ | - |
 | 暗号化 | Microsoft 管理キー / CMK | - |

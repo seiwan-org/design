@@ -24,13 +24,13 @@
 ### スコープ外
 
 - CDN とキャッシュの詳細: レプリカが主題のため
-- 主系の自動フェイルオーバー: [payment-ledger-ha](../payment-ledger-ha/01-design.md) で扱う
+- 主系の自動フェイルオーバー: [payment-ledger-ha](../../consistency/payment-ledger-ha/01-design.md) で扱う
 - マルチリージョン: まずは単一リージョンで考える
 
 ### 関連
 
 - 解説: レプリケーション
-- 次に読む: [決済台帳の高可用構成](../payment-ledger-ha/01-design.md)
+- 次に読む: [決済台帳の高可用構成](../../consistency/payment-ledger-ha/01-design.md)
 
 ## 同時に動く部分
 

@@ -8,7 +8,7 @@ updated: 2026-12-06
 
 1万席の座席指定チケットを、販売開始に殺到する10万人へ売る。座席を10分だけ仮押さえし、二重予約は厳密に防ぐ。Lambda と DynamoDB で組んだ模範解答。
 
-お題は [practice/system/live-ticket-sales.md](../../../practice/system/live-ticket-sales.md)。
+お題は [practice/data/consistency/live-ticket-sales.md](../../../../practice/data/consistency/live-ticket-sales.md)。
 
 ## 目次
 

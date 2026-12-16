@@ -30,7 +30,7 @@
 ### 関連
 
 - 解説: pg_trgm
-- 次に読む: [記事メディアの読み取り分散](../media-read-replicas/01-design.md)
+- 次に読む: [記事メディアの読み取り分散](../../read-scaling/media-read-replicas/01-design.md)
 
 ## 同時に動く部分
 

@@ -30,7 +30,7 @@
 ### 関連
 
 - 解説: レプリケーション
-- 先に読むと良い: [記事メディアの読み取り分散](../media-read-replicas/01-design.md)
+- 先に読むと良い: [記事メディアの読み取り分散](../../read-scaling/media-read-replicas/01-design.md)
 
 ## 同時に動く部分
 

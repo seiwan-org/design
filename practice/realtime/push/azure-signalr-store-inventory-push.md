@@ -96,8 +96,8 @@ Azure SignalR Service は、開いている店舗の画面へ在庫の変動を�
 | --- | --- | --- |
 | 自前の ASP.NET Core SignalR + Redis バックプレーン | アプリサーバーが接続を持つ。サーバー間のファンアウトに Redis などを使う | [01](azure-signalr-store-inventory-push.md) |
 | Azure Web PubSub | WebSocket の汎用 pub/sub。SignalR プロトコルの置き換えではない | [02](azure-signalr-order-status-channel.md) |
-| [Azure Service Bus](azure-service-bus-order-queue-basics.md) | 処理を確実に渡すブローカー。ブラウザへの即時プッシュではない | [02](azure-signalr-order-status-channel.md) |
-| [Azure Storage Queue](azure-storage-queue-report-generation-queue.md) | シンプルなジョブキュー。同じく処理の受け渡し用 | - |
+| [Azure Service Bus](../../messaging/queue/azure-service-bus-order-queue-basics.md) | 処理を確実に渡すブローカー。ブラウザへの即時プッシュではない | [02](azure-signalr-order-status-channel.md) |
+| [Azure Storage Queue](../../messaging/queue/azure-storage-queue-report-generation-queue.md) | シンプルなジョブキュー。同じく処理の受け渡し用 | - |
 | 短い間隔のポーリング | クライアントが取りにいく。接続を持たない代わりに遅延と無駄な要求が増える | [01](azure-signalr-store-inventory-push.md) |
 
 **Azure SignalR Service の概要とサービスモード**

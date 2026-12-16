@@ -23,13 +23,13 @@
 ### スコープ外
 
 - VPN 装置自体の冗長化プロトコル(BGP 等)の詳細: ネットワーク機器固有の設計になるため
-- 社員の認証・認可(SSO / IdP 連携)や DB 内部のロール設計: DB 権限は [ec-shared-db-roles](../ec-shared-db-roles/01-design.md) で扱う
+- 社員の認証・認可(SSO / IdP 連携)や DB 内部のロール設計: DB 権限は [ec-shared-db-roles](../../access-control/ec-shared-db-roles/01-design.md) で扱う
 - マルチリージョン構成: 単一リージョンを前提とする
 
 ### 関連
 
-- 練習のお題: [Azure VNet・Subnet設計と閉域化](../../../practice/system/azure-vnet-private-network.md)
-- 関連設計: [EC の共有 DB 権限設計](../ec-shared-db-roles/01-design.md)
+- 練習のお題: [Azure VNet・Subnet設計と閉域化](../../../../practice/platform/network/azure-vnet-private-network.md)
+- 関連設計: [EC の共有 DB 権限設計](../../access-control/ec-shared-db-roles/01-design.md)
 
 ## 同時に動く部分
 

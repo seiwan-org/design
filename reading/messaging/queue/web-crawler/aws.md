@@ -27,7 +27,7 @@
 ### 関連
 
 - [base](01-design.md)
-- [URL 短縮サービス: AWS 版](../url-shortener/aws.md): ElastiCache Serverless・SQS 標準キュー・Fargate の AZ 配置の説明がある
+- [URL 短縮サービス: AWS 版](../../../data/modeling/url-shortener/aws.md): ElastiCache Serverless・SQS 標準キュー・Fargate の AZ 配置の説明がある
 
 ## 差分
 

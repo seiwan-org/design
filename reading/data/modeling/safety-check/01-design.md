@@ -43,7 +43,7 @@
 
 ### 関連
 
-- 最新 1 件を置き換える隣接題材: [ライブ文字起こし](../live-transcript/01-design.md)
+- 最新 1 件を置き換える隣接題材: [ライブ文字起こし](../../../realtime/media/live-transcript/01-design.md)
 
 ## 同時に動く部分
 

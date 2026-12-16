@@ -29,9 +29,9 @@
 
 ### 関連
 
-- 練習のお題: [キューによる通知・非同期処理](../../../practice/system/queue-notification.md)
-- 練習のお題: [Azure Storage Queue による帳票生成キュー](../../../practice/system/azure-storage-queue-report-generation-queue.md)
-- 練習のお題: [Azure Service Bus の DLQ と再処理](../../../practice/system/azure-service-bus-order-queue-basics.md)
+- 練習のお題: [キューによる通知・非同期処理](../../../../practice/messaging/queue/queue-notification.md)
+- 練習のお題: [Azure Storage Queue による帳票生成キュー](../../../../practice/messaging/queue/azure-storage-queue-report-generation-queue.md)
+- 練習のお題: [Azure Service Bus の DLQ と再処理](../../../../practice/messaging/queue/azure-service-bus-order-queue-basics.md)
 
 ## 同時に動く部分
 

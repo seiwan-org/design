@@ -25,7 +25,7 @@ B2B のタスク管理 SaaS。企業(テナント)ごとにプロジェクトと
 
 - 認証基盤(SSO など): テナント ID は検証済みのトークンから取れる前提
 - テナント単位の暗号化キー: 別の論点のため
-- 高可用構成: [payment-ledger-ha](../payment-ledger-ha/01-design.md) で扱う
+- 高可用構成: [payment-ledger-ha](../../../data/consistency/payment-ledger-ha/01-design.md) で扱う
 
 ### 関連
 

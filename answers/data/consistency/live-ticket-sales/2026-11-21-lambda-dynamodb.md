@@ -6,7 +6,7 @@ updated: 2026-12-06
 
 # ライブチケット販売サービス
 
-お題: [ライブチケット販売サービス](../../../practice/system/live-ticket-sales.md)
+お題: [ライブチケット販売サービス](../../../../practice/data/consistency/live-ticket-sales.md)
 
 ## 回答
 

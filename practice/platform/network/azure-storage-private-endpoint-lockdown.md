@@ -73,7 +73,7 @@ Azure Storage で「ACL」と言うと、まったく別の2つを指すこと�
 | 呼び方 | 正体 | 何を制御するか | シナリオ |
 | --- | --- | --- | --- |
 | ネットワーク ACL(`networkAcls`、ストレージファイアウォール) | ARM のプロパティ名が `networkAcls`。仮想ネットワーク規則 / IP 規則 / リソースインスタンス規則 / 信頼されたサービスの例外 | **どこから来た通信を** パブリックエンドポイントで受け付けるか | [01](azure-storage-private-endpoint-lockdown.md) |
-| Data Lake の ACL(POSIX ライク ACL) | 階層型名前空間(HNS)を有効にしたアカウントで、ディレクトリ・ファイルごとに付ける `rwx` | **誰が** どのディレクトリ・ファイルに何をできるか | [02](azure-storage-data-lake-acl.md) |
+| Data Lake の ACL(POSIX ライク ACL) | 階層型名前空間(HNS)を有効にしたアカウントで、ディレクトリ・ファイルごとに付ける `rwx` | **誰が** どのディレクトリ・ファイルに何をできるか | [02](../access-control/azure-storage-data-lake-acl.md) |
 
 さらにその上下に、Private Endpoint(経路)・DNS(名前解決)・RBAC / SAS / アカウントキー(認可)が重なる。通信は「名前解決 → 経路 → ネットワーク規則 → 認証・認可」の順に関門を通る、と考えると切り分けやすい。
 
@@ -96,11 +96,11 @@ Azure Storage で「ACL」と言うと、まったく別の2つを指すこと�
 
 | 機能 | 論点 | シナリオ |
 | --- | --- | --- |
-| アカウントキー(Shared Key) | 全権限、ACL・RBAC が効かない、`allowSharedKeyAccess` で無効化 | [02](azure-storage-data-lake-acl.md) |
-| SAS(アカウント / サービス / ユーザー委任) | 有効期限、保存されたアクセスポリシーでの失効、ユーザー委任 SAS と ACL | [02](azure-storage-data-lake-acl.md)(一部) |
-| Entra ID + RBAC | データアクション(`Storage Blob Data *`)と管理アクションの違い、スコープ(アカウント / コンテナー) | [02](azure-storage-data-lake-acl.md) |
+| アカウントキー(Shared Key) | 全権限、ACL・RBAC が効かない、`allowSharedKeyAccess` で無効化 | [02](../access-control/azure-storage-data-lake-acl.md) |
+| SAS(アカウント / サービス / ユーザー委任) | 有効期限、保存されたアクセスポリシーでの失効、ユーザー委任 SAS と ACL | [02](../access-control/azure-storage-data-lake-acl.md)(一部) |
+| Entra ID + RBAC | データアクション(`Storage Blob Data *`)と管理アクションの違い、スコープ(アカウント / コンテナー) | [02](../access-control/azure-storage-data-lake-acl.md) |
 | ABAC(ロール割り当て条件) | パスやタグで RBAC を絞る | - |
-| Data Lake の ACL | アクセス ACL / 既定 ACL、Execute の意味、既存の子に反映されない、評価順(RBAC が先) | [02](azure-storage-data-lake-acl.md) |
+| Data Lake の ACL | アクセス ACL / 既定 ACL、Execute の意味、既存の子に反映されない、評価順(RBAC が先) | [02](../access-control/azure-storage-data-lake-acl.md) |
 | 匿名アクセス(パブリック BLOB) | `allowBlobPublicAccess`、コンテナーのアクセスレベル | - |
 
 #### データ管理・運用
@@ -120,7 +120,7 @@ Azure Storage で「ACL」と言うと、まったく別の2つを指すこと�
 
 | サービス | 一言でいうと | 比較シナリオ |
 | --- | --- | --- |
-| [Azure Storage Queue](azure-storage-queue-report-generation-queue.md) | このストレージアカウントの Queue サービス。ネットワーク・認可の仕組みは共通 | - |
+| [Azure Storage Queue](../../messaging/queue/azure-storage-queue-report-generation-queue.md) | このストレージアカウントの Queue サービス。ネットワーク・認可の仕組みは共通 | - |
 | Azure NetApp Files | 高性能な NFS / SMB ファイル共有 | - |
 | Amazon S3 | AWS のオブジェクトストレージ。バケットポリシー、VPC エンドポイント(Gateway / Interface) | - |
 | Google Cloud Storage | GCP のオブジェクトストレージ。IAM、VPC Service Controls | - |

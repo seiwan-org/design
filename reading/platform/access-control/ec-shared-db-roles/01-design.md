@@ -25,7 +25,7 @@
 
 - 行単位の権限: 1 社で使うシステムのため。行単位は [saas-multi-tenant](../saas-multi-tenant/01-design.md) で扱う
 - DB をサービスごとに分割する移行手順: 権限設計が主題のため
-- 高可用構成: [payment-ledger-ha](../payment-ledger-ha/01-design.md) で扱う
+- 高可用構成: [payment-ledger-ha](../../../data/consistency/payment-ledger-ha/01-design.md) で扱う
 
 ### 関連
 

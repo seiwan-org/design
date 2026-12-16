@@ -6,7 +6,7 @@ updated: 2026-12-06
 
 # アンケート回答者への抽選と当選通知
 
-お題: [アンケート回答者への抽選と当選通知](../../../practice/system/survey-lottery.md)
+お題: [アンケート回答者への抽選と当選通知](../../../../practice/data/consistency/survey-lottery.md)
 
 > 補足（AI）: 元の回答は構成図1枚（レビュー指摘付き）だけだった。図に書かれていたことを文章と Mermaid に起こしている。
 

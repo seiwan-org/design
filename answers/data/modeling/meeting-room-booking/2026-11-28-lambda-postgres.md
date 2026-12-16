@@ -6,7 +6,7 @@ updated: 2026-12-06
 
 # 会議室予約
 
-お題: [会議室予約](../../../practice/system/meeting-room-booking.md)
+お題: [会議室予約](../../../../practice/data/modeling/meeting-room-booking.md)
 
 ## 回答
 
