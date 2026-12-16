@@ -1,0 +1,315 @@
+# 生成物。正本はルートの learning/curriculum.yaml。手で直さない。
+# 正本を直したらルートで `just sync` を実行して書き出す。
+repo: design
+domains:
+- slug: data
+  title: データの持ち方と読み書き
+  units:
+  - slug: modeling
+    title: データモデルの基本
+    topics:
+    - slug: friend-request
+      title: 友だち申請
+      summary: メッセージアプリに、ほかのユーザーを探して友だちになる機能を作る。
+      materials:
+      - practice
+      scale: system
+      requires:
+      - concepts/db/fundamentals/paging
+    - slug: meeting-room-booking
+      title: 会議室予約
+      summary: 社内向けの、会議室を予約する Web アプリを作る。
+      materials:
+      - practice
+      scale: system
+    - slug: url-shortener
+      title: URL 短縮サービス
+      summary: 長い URL を `https://sho.rt/aZ3k9Qx` のような短い URL に変換し、アクセスされたら元の URL へリダイレクトする。
+      materials:
+      - reading
+      scale: system
+      variants:
+      - aws
+    - slug: safety-check
+      title: 発災時の安否登録
+      summary: 本人が安否を送り、家族が電話番号で最新の 1 件を見る。
+      materials:
+      - reading
+      scale: system
+  - slug: read-scaling
+    title: 読み取りを捌く
+    topics:
+    - slug: media-read-replicas
+      title: 記事メディアの読み取り分散
+      summary: 記事の閲覧・コメント・編集部の入稿を持つメディア。
+      materials:
+      - reading
+      scale: system
+    - slug: news-feed
+      title: ホームタイムライン
+      summary: 短いテキストを投稿すると、フォローしている人のホームに新しい順で並ぶ。
+      materials:
+      - reading
+      scale: system
+      variants:
+      - aws
+      requires:
+      - concepts/db/redis/basics
+  - slug: search
+    title: 検索
+    topics:
+    - slug: product-search
+      title: 商品検索
+      summary: 検索バーに入れた語で商品を部分一致で探す。
+      materials:
+      - reading
+      scale: system
+      requires:
+      - concepts/db/fundamentals/index
+    - slug: internal-rag-chat
+      title: 社内ドキュメント RAG チャット
+      summary: 社員が自然言語で質問すると、社内ドキュメントを検索し、根拠付きで回答するチャットサービス。
+      materials:
+      - reading
+      scale: system
+  - slug: consistency
+    title: 同時実行と整合性
+    topics:
+    - slug: survey-lottery
+      title: アンケート回答者への抽選と当選通知
+      summary: 商品のキャンペーンで、Web のアンケートフォームを公開する。
+      materials:
+      - practice
+      scale: system
+    - slug: ec-cart
+      title: ECカートシステムの設計(中級〜上級)
+      summary: 中規模のECサイト(登録会員 1,000万人、商品 SKU 500万点)で、カート機能をリニューアルする。
+      materials:
+      - practice
+      scale: system
+    - slug: live-ticket-sales
+      title: ライブチケット販売サービス
+      summary: 1万席の座席指定チケットを、販売開始に殺到する10万人へ売る。
+      materials:
+      - reading
+      - practice
+      scale: system
+      requires:
+      - concepts/db/postgres/lock
+    - slug: payment-ledger-ha
+      title: 決済台帳の高可用構成
+      summary: ウォレットサービスの残高と取引の台帳。
+      materials:
+      - reading
+      scale: system
+      requires:
+      - concepts/db/postgres/mvcc
+- slug: messaging
+  title: 非同期処理
+  units:
+  - slug: queue
+    title: キュー
+    topics:
+    - slug: azure-storage-queue-report-generation-queue
+      title: レポート生成ジョブキューの基本設計
+      summary: 社内向け SaaS で、ユーザーが「月次レポートを作成」ボタンを押すと PDF レポートを生成する機能がある。
+      materials:
+      - practice
+      scale: system
+      focus: Azure Storage Queue
+    - slug: azure-service-bus-order-queue-basics
+      title: 注文処理キューの基本設計
+      summary: EC サイトの「注文確定」処理を非同期化したい。
+      materials:
+      - practice
+      scale: system
+      focus: Azure Service Bus
+    - slug: queue-notification
+      title: 通知配信システムの設計(キュー中級〜上級)
+      summary: あるSaaSで、ユーザーへの通知(メール/プッシュ/SMS)を送る基盤を作る。
+      materials:
+      - practice
+      scale: system
+    - slug: serverless-media-pipeline
+      title: サーバーレス関数による出品・画像処理バックエンド
+      summary: フリマアプリでユーザーが出品情報を登録し、商品画像(最大 15MB × 4 枚)をアップロードする。
+      materials:
+      - reading
+      scale: system
+    - slug: web-crawler
+      title: Web クローラ
+      summary: 与えられた URL からページを取得し、リンクを正規化して次の取得キューへ入れる。
+      materials:
+      - reading
+      scale: system
+      variants:
+      - aws
+  - slug: event-driven
+    title: イベント駆動
+    topics:
+    - slug: kafka-order-events
+      title: 注文イベント配信をKafkaで組む(Kafka初級)
+      summary: フードデリバリーサービス「はやメシ」では、注文の状態が変わるたびに 注文イベントを発行し、複数のサービスが受け取る。
+      materials:
+      - practice
+      scale: system
+    - slug: kafka-outbox-read-model
+      title: 注文イベントを「確実に出して、正しく反映する」(Kafka中級)
+      summary: フードデリバリーサービス「はやメシ」では、前回の設計どおり注文イベントを Kafka で配信し始めた。
+      materials:
+      - practice
+      scale: system
+    - slug: ec-order-processing
+      title: EC 注文処理（イベント駆動マイクロサービス）
+      summary: EC サイトの注文確定から決済・在庫引当・出荷指示までを、サービス間のイベント連携で処理するバックエンド。
+      materials:
+      - practice
+      scale: system
+    - slug: iot-telemetry
+      title: IoT テレメトリ
+      summary: 工場のセンサーなど 50 万台のデバイスが 1 分ごとに計測値を送る。
+      materials:
+      - reading
+      scale: system
+- slug: realtime
+  title: リアルタイム
+  units:
+  - slug: push
+    title: サーバーからの配信
+    topics:
+    - slug: azure-signalr-order-status-channel
+      title: 注文ステータスを画面に出す経路
+      summary: EC サイトの注文ステータスの変化を、購入者の画面へ即時に出す。
+      materials:
+      - practice
+      scale: system
+      focus: Azure SignalR Service
+    - slug: azure-signalr-store-inventory-push
+      title: 店舗在庫ボードへの即時反映
+      summary: 小売チェーンの店舗端末に、在庫の変動を表示している。
+      materials:
+      - practice
+      scale: system
+      focus: Azure SignalR Service
+    - slug: azure-signalr-broadcast-unit-sizing
+      title: 全員配信の unit とメッセージ課金
+      summary: 社内の販売ダッシュボードを、全員へ1秒ごとに配信する。
+      materials:
+      - practice
+      scale: system
+      focus: Azure SignalR Service
+    - slug: realtime-collab-chat
+      title: リアルタイムチャット(Slack ライク)
+      summary: ワークスペース・チャンネル単位でメッセージをリアルタイムにやり取りするチャットサービス。
+      materials:
+      - reading
+      scale: system
+  - slug: media
+    title: 音声と文字起こし
+    topics:
+    - slug: voice-call-basic
+      title: 1対1音声通話サービスの設計(初級)
+      summary: スマホ向けのメッセージアプリに、友だち同士で1対1の音声通話ができる機能を追加したい。
+      materials:
+      - practice
+      scale: system
+    - slug: live-transcript
+      title: ライブ文字起こし
+      summary: オンライン会議の発言を、話している途中から文字で見せる。
+      materials:
+      - reading
+      scale: system
+- slug: platform
+  title: 基盤とアクセス制御
+  units:
+  - slug: network
+    title: 閉域ネットワーク
+    topics:
+    - slug: azure-vnet-private-network
+      title: Azure VNet・Subnet設計と閉域化(初級)
+      summary: ある企業の社内向け経費精算システムを Azure に構築する。
+      materials:
+      - practice
+      scale: system
+    - slug: private-network-app
+      title: 社内業務システムの閉域ネットワーク設計
+      summary: 社員が社内 LAN から VPN 経由で利用する経費精算システム。
+      materials:
+      - reading
+      scale: system
+    - slug: azure-storage-private-endpoint-lockdown
+      title: 閉域化したら一部だけつながらない
+      summary: 社内の帳票システムが、ストレージアカウント `contosodocs`(Standard GPv2、HNS なし、東日本リージョン)を使っている。
+      materials:
+      - practice
+      scale: system
+      focus: Azure Storage
+  - slug: access-control
+    title: 権限とテナント分離
+    topics:
+    - slug: user-role-admin
+      title: ユーザーの権限管理画面
+      summary: 社内向けの Web アプリに、ログインと、管理者がユーザーの権限を変える画面を作る。
+      materials:
+      - practice
+      scale: system
+    - slug: ec-shared-db-roles
+      title: EC の共有 DB 権限設計
+      summary: モノリスから分割を始めた EC サイト。
+      materials:
+      - reading
+      scale: system
+      requires:
+      - concepts/db/postgres/privileges
+    - slug: azure-storage-data-lake-acl
+      title: 分析基盤のフォルダ単位アクセス制御
+      summary: 全社の分析基盤として、階層型名前空間(HNS)を有効にしたストレージアカウント `contosolake` を使っている。
+      materials:
+      - practice
+      scale: system
+      focus: Azure Storage
+    - slug: saas-multi-tenant
+      title: マルチテナント SaaS
+      summary: B2B のタスク管理 SaaS。
+      materials:
+      - reading
+      scale: system
+    - slug: aks-multi-tenant-platform
+      title: 共有AKSプラットフォームの設計(AKS中級)
+      summary: ある企業で、5つのプロダクトチームが利用する社内向けコンテナ基盤を Azure Kubernetes Service (AKS) 上に構築する。
+      materials:
+      - practice
+      scale: system
+      requires:
+      - concepts/infra/container/linux-container-k8s
+  - slug: traffic
+    title: 流量制御
+    topics:
+    - slug: rate-limiter
+      title: API レート制限
+      summary: API サーバがリクエストを受ける直前に、その API キーの残り回数を判定する。
+      materials:
+      - reading
+      scale: system
+      variants:
+      - aws
+      requires:
+      - concepts/db/redis/basics
+- slug: frontend
+  title: フロントエンド
+  units:
+  - slug: react
+    title: React
+    topics:
+    - slug: react-search-list
+      title: 検索付き商品一覧のパフォーマンスと正しさ(React 中級)
+      summary: ECサイトの管理画面で、商品一覧(約 5,000 件)に検索ボックス・カテゴリ絞り込み・お気に入りトグルを持つ画面を React で作っている。
+      materials:
+      - practice
+      scale: code
+    - slug: react-server-components-dashboard
+      title: Server Components で作り直す管理ダッシュボード(React 中級〜上級)
+      summary: SaaS の管理画面にあるダッシュボードを React(Next.js App Router / React 19)で作っている。
+      materials:
+      - practice
+      scale: code
