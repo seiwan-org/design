@@ -6,9 +6,10 @@
 
 ## 置き方
 
-- 1お題1ファイル `practice/{scale}/{slug}.md`。`{scale}` は規模で `system` か `code`。規模のフォルダは最初のお題を置くときに作る。
-- `{slug}` は英小文字のケバブケースで、`workspace/{slug}/` と同じ名前にする。`workspace/` は規模で分けないので、slug は system と code をまたいで一意にする。
-- お題を足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
+- 1お題1ファイル `practice/{分野}/{単元}/{slug}.md`。分野・単元・並び順・規模（`scale`）・一言（`summary`）・掘る部品（`focus`）は正本（ルートの engineer-learn の `learning/curriculum.yaml`）に書く（[AGENTS.md](../AGENTS.md)「階層（分野 > 単元 > トピック）と正本」）。お題を足すときは正本に1行足して `just sync` してから置く。
+- design だけを開いていて正本を直せないときは `practice/inbox/{slug}.md` に置く（[inbox/README.md](inbox/README.md)。`just lint` は警告）。
+- `{slug}` は英小文字のケバブケースで、`workspace/{slug}/` と同じ名前にする。`workspace/` は分けないので、slug は design 全体で一意にする。
+- 一覧（[README.md](README.md)）は `just index` が正本の生成コピーから作る。手で書かない。「次の題材（お題の候補）」節は手書き。
 
 ## frontmatter
 
@@ -17,7 +18,7 @@
 authors: [seiwan]               # 書いた人（git config user.name）
 created: 2026-12-06
 updated: 2026-12-06
-focus: Azure Service Bus        # 任意。1つの部品・サービスを掘るお題のときだけ、その名前
+focus: Azure Service Bus        # 任意。1つの部品・サービスを掘るお題のときだけ、その名前（正本の focus と同じにする。違うと lint が警告）
 ---
 ```
 
@@ -35,7 +36,7 @@ focus: Azure Service Bus        # 任意。1つの部品・サービスを掘る
 
 ## code のお題
 
-規模の区分（system / code）は [AGENTS.md](../AGENTS.md)「規模（system / code）」。`practice/code/` のお題は、上の書き方に次の差分がある。
+規模の区分（system / code）は [AGENTS.md](../AGENTS.md)「規模（system / code）」。規模が `code` のお題は、上の書き方に次の差分がある。
 
 - **規模** — ユーザー数・QPS ではなく、件数・画面数・同時に操作する人数など、アプリの中で効く数を書く。
 - **現状のコード** — 問題のある今のコードの抜粋を載せてよい。不具合・不満は症状として書き、直し方の方向が分かる書き方（コメント・名前の付け方を含む）はしない。

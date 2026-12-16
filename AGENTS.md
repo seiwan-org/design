@@ -15,9 +15,19 @@
 
 技術そのもの（Redis の仕組み、CAP 定理など）の解説はここに置かず、concepts リポジトリの `knowledge/` に書く。理由: 技術の仕組みの解説は concepts、設計判断は design、と役割を分ける。
 
+### 階層（分野 > 単元 > トピック）と正本
+
+`reading/`・`practice/`・`answers/` は、中を `{分野}/{単元}/{slug}` の3段で分ける（例: `reading/data/consistency/live-ticket-sales/`・`practice/data/consistency/live-ticket-sales.md`・`answers/data/consistency/live-ticket-sales/`）。同じ slug の読み物とお題は1つのトピックで、同じ `{分野}/{単元}` に置く。
+
+- 分野・単元・トピックとその並び順（＝推奨の学習順）・前提（`requires`）の正本は、親リポジトリ engineer-learn のルートの `learning/curriculum.yaml`。このリポジトリの [curriculum.yaml](curriculum.yaml) はその生成コピーで、手で直さない。理由: concepts の解説とまたいだ前提を1か所で持ち、学習記録とつなぐため。
+- トピックの追加・移動・名前変更は、ルート（engineer-learn）で正本を直して `just sync` → design で `git mv`・`just index`。
+- design だけを開いていて正本を直せないときは、新しいお題を `practice/inbox/{slug}.md`、新しい読み物を `reading/inbox/{slug}/` に置く（`just lint` は警告にとどめる）。登録はルートを開いたときに行う。
+- 一覧（`reading/README.md`・`practice/README.md`・`answers/README.md` のマーカー間）は `just index` が生成する。手で書かない。
+- `workspace/` は分けない（`{slug}` は design 全体で一意）。
+
 ### 規模（system / code）
 
-`practice/`・`answers/`・`reading/` は、中を規模で `system/`・`code/` に分ける。`workspace/` は分けない（`{slug}` は規模をまたいで一意）。
+規模はフォルダではなく、正本（`curriculum.yaml`）のトピックの属性 `scale` で持つ。一覧では列で示す。理由: 3段のフォルダと二重の分類にしない。
 
 | 規模 | 扱うもの |
 | --- | --- |
@@ -26,7 +36,7 @@
 
 - 迷ったら「判断を変えたときに影響が及ぶ範囲」で決める。1つのアプリの中で閉じるなら `code`、ほかの部品にも及ぶなら `system`。
 - 技術の採用は3つ目の区分にせず、この範囲で振り分ける（例: アプリ内のライブラリ選定は `code`、メッセージ基盤の選定は `system`）。理由: 区分を増やすと振り分けで迷う。
-- 回答に動くコード・テスト・pnpm プロジェクトが要るようになったら、`code/` を別リポジトリに分けることを考える。
+- 回答に動くコード・テスト・pnpm プロジェクトが要るようになったら、`code` のお題を別リポジトリに分けることを考える。
 
 ## 作業ごとに読むもの
 
@@ -43,7 +53,7 @@
 
 ## workspace/（Git 外の作業場）
 
-- `workspace/{slug}/` に1お題1フォルダ。`{slug}` は `practice/{scale}/{slug}.md` の `{slug}` と同じにする（`{scale}` は `system` か `code`）。`workspace/` は規模で分けない。そのため slug は system と code をまたいで一意にする（`just lint` で検査する）。
+- `workspace/{slug}/` に1お題1フォルダ。`{slug}` は `practice/{分野}/{単元}/{slug}.md` の `{slug}` と同じにする。`workspace/` は分野・単元で分けない。そのため slug は design 全体で一意にする（正本の検査と `just lint` で見る）。
   - `answer.md` — 学習者の自由形式の回答。末尾の「AI フィードバック」欄に、AI が日付見出しで追記する
   - それ以外（`notes.md` など）は形式自由。調べたこと、途中の図など
 - Git 管理のファイル（`reading/`・`practice/`・`answers/`・README など）から `workspace/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。
@@ -58,9 +68,8 @@
 
 ## 書いた後に更新するもの
 
-- 読み物を足した → [reading/README.md](reading/README.md) の一覧の、該当する規模の節
-- お題を足した → [practice/README.md](practice/README.md) の一覧の、該当する規模の節
-- 回答を共有した → [answers/README.md](answers/README.md) の一覧の、該当する規模の節
+- 読み物・お題を足した → ルート（engineer-learn）で正本 `learning/curriculum.yaml` にトピックを足すか、既存のトピックの `materials` に足して `just sync`、design で `just index`。design だけを開いているときは `inbox/` に置き、「ルートで正本への登録が要る」と伝える
+- 回答を共有した → `just index`（[answers/README.md](answers/README.md) の一覧を作り直す）
 - 作業の最後に `just lint`（共通ベースライン 7）
 
 ## ガードレール
@@ -91,10 +100,10 @@ concepts・design・leet・zenn の4リポジトリで同じ文面を置く。�
 
 | 項目 | design での扱い |
 | --- | --- |
-| 2. 共有物 | `reading/`・`practice/`・`answers/`。どれも中を規模 `{scale}/`（`system/`・`code/`）で分ける |
+| 2. 共有物 | `reading/`・`practice/`・`answers/`。どれも中を `{分野}/{単元}/` で分ける（正本はルートの `learning/curriculum.yaml`） |
 | 2. 個人の作業場 | `workspace/`（`.gitignore`。フィードバックもここに書くので Git に入らない） |
 | 2. `temp/` | 参照用の持ち込み置き場・生成物。編集しない |
-| 3. 作成者 | `reading/{scale}/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）・`practice/{scale}/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）・`answers/{scale}/{slug}/*.md`（[answers/AGENTS.md](answers/AGENTS.md)）に `authors`・`created`・`updated` |
-| 4. 昇格 | `workspace/{slug}/` → `reading/{scale}/{slug}/`（規模は元のお題と同じ。[design-practice スキル](.claude/skills/design-practice/SKILL.md)）。回答の記録は `workspace/{slug}/answer.md` → `answers/{scale}/{slug}/`（規模は元のお題と同じ）。こちらはコピーをベースに削って最終状態だけを残す（[answers/AGENTS.md](answers/AGENTS.md)） |
-| 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{scale}/{slug}/QA.md` |
-| 6. 図と調査 | 構造は Mermaid。挿絵は既定では作らず、作るのは回答・設計の要点を思い出せる絵だけ（imagegen-cli スキルで生成。[answers/AGENTS.md](answers/AGENTS.md)「挿絵」）。置き場所は `answers/{scale}/{slug}/img/`・`reading/{scale}/{slug}/img/` で、Markdown から `![説明](img/{名前}.webp)` で載せる。`practice/` には置かない（挿絵は答えの方向を示し、ネタバレになる） |
+| 3. 作成者 | `reading/{分野}/{単元}/{slug}/README.md`（[reading/AGENTS.md](reading/AGENTS.md)）・`practice/{分野}/{単元}/{slug}.md`（[practice/AGENTS.md](practice/AGENTS.md)）・`answers/{分野}/{単元}/{slug}/*.md`（[answers/AGENTS.md](answers/AGENTS.md)）に `authors`・`created`・`updated` |
+| 4. 昇格 | `workspace/{slug}/` → `reading/{分野}/{単元}/{slug}/`（分野・単元は元のお題と同じ。[design-practice スキル](.claude/skills/design-practice/SKILL.md)）。回答の記録は `workspace/{slug}/answer.md` → `answers/{分野}/{単元}/{slug}/`（分野・単元は元のお題と同じ）。こちらはコピーをベースに削って最終状態だけを残す（[answers/AGENTS.md](answers/AGENTS.md)） |
+| 5. AI フィードバック | `workspace/{slug}/answer.md` 末尾の「AI フィードバック」欄。読み物への質問の回答は `reading/{分野}/{単元}/{slug}/QA.md` |
+| 6. 図と調査 | 構造は Mermaid。挿絵は既定では作らず、作るのは回答・設計の要点を思い出せる絵だけ（imagegen-cli スキルで生成。[answers/AGENTS.md](answers/AGENTS.md)「挿絵」）。置き場所は `answers/{分野}/{単元}/{slug}/img/`・`reading/{分野}/{単元}/{slug}/img/` で、Markdown から `![説明](img/{名前}.webp)` で載せる。`practice/` には置かない（挿絵は答えの方向を示し、ネタバレになる） |

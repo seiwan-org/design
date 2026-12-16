@@ -6,10 +6,10 @@
 
 ## 置き方
 
-- `answers/{scale}/{slug}/{YYYY-MM-DD}-{名前}.md`。`{scale}`・`{slug}` は元のお題 `practice/{scale}/{slug}.md` と同じにする（規模のフォルダは最初の回答を置くときに作る）。`{名前}` は英小文字のケバブケースで、回答の中身を表す（例: `2026-12-06-baseline.md`、`2026-12-20-10x-scale.md`）。日付は共有した日。
-- 挿絵を入れるときは `answers/{scale}/{slug}/img/` に置く（下の「挿絵」）。
+- `answers/{分野}/{単元}/{slug}/{YYYY-MM-DD}-{名前}.md`。`{分野}/{単元}/{slug}` は元のお題 `practice/{分野}/{単元}/{slug}.md` と同じにする（お題が正本に登録済みであること。`practice/inbox/` のお題への回答は、登録してから置く）。`{名前}` は英小文字のケバブケースで、回答の中身を表す（例: `2026-12-06-baseline.md`、`2026-12-20-10x-scale.md`）。日付は共有した日。
+- 挿絵を入れるときは `answers/{分野}/{単元}/{slug}/img/` に置く（下の「挿絵」）。
 - 人の名前でファイルやフォルダを分けない。誰が書いたかは frontmatter の `authors` に書く（共通ベースライン 3）。
-- 足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
+- 足したら `just index` で一覧（[README.md](README.md)）を作り直す。手で書かない。
 
 ## frontmatter
 
@@ -18,15 +18,18 @@
 authors: [seiwan]   # 回答を書いた人（git config user.name）
 created: 2026-12-06
 updated: 2026-12-06
+summary: Lambda + PostgreSQL、room_id・start・end のインデックス   # 任意。一覧の「回答」に出す一言
 ---
 ```
+
+`summary` が無いと、一覧の表示名はファイル名の `{名前}` になる（すでに一覧にある回答は、その表示名を引き継ぐ）。
 
 ## 本文
 
 ```markdown
 # {お題名}
 
-お題: [{お題名}](../../../practice/{scale}/{slug}.md)
+お題: [{お題名}](../../../../practice/{分野}/{単元}/{slug}.md)
 
 ## 回答
 
@@ -52,7 +55,7 @@ updated: 2026-12-06
 - `answers/`・`reading/` は解いた後に読む場所なので、絵が答えを示してよい。ネタバレを避けるのは `practice/` だけ。理由: 答えの要素を消すと、絵から思い出せるものが無くなる。
 - 生成したら、崩れ（宙に浮いた手など）だけでなく、上の「要点を言えるか」で確かめる。言えなければ作り直さず消す。
 - 1題につき2枚程度まで。作り方は [imagegen-cli スキル](../.claude/skills/imagegen-cli/SKILL.md)。画像に文字を描かせない。
-- 置き場所は `answers/{scale}/{slug}/img/{名前}.{webp|jpg|png}`。`{名前}` は英小文字のケバブケース。容量を抑えるため `.webp` か圧縮した `.jpg` を使い、透過が要るときだけ `.png`。
+- 置き場所は `answers/{分野}/{単元}/{slug}/img/{名前}.{webp|jpg|png}`。`{名前}` は英小文字のケバブケース。容量を抑えるため `.webp` か圧縮した `.jpg` を使い、透過が要るときだけ `.png`。
 - `img/` に置けるのは画像と、`batch` の仕様 `*.yaml` だけ。`imagegen` が書くサイドカー `{名前}.json` と縮小版 `*.preview.*` はコミットしない（`.gitignore`）。理由: サイドカーには手元の絶対パスやトークン数が入り、ほかの人の役に立たない。プロンプトを残したいときは `batch` の仕様 `*.yaml` に書く。
 - 回答から `![画像の役割を1文で](img/{名前}.webp)` で載せる。どの回答からも参照されない画像は置かない（`just lint` が警告する）。
 

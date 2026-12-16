@@ -2,7 +2,9 @@
 
 設計判断を読んで練習する。やることは「読む」と「練習する」の2つ。エージェント向けのルールは [AGENTS.md](AGENTS.md)。
 
-扱う設計は2つの規模に分ける。どのフォルダも中を `system/`・`code/` で分けている。
+どのフォルダも中を「分野 > 単元 > 題材」の3段で分けている（例: `reading/data/consistency/live-ticket-sales/`）。一覧は上から順に読む・解くのが推奨の順。分け方と順番の正本は、親リポジトリ engineer-learn の `learning/curriculum.yaml`（このリポジトリの [curriculum.yaml](curriculum.yaml) はその生成コピー）。
+
+扱う設計は2つの規模に分け、一覧の列で示す。
 
 - **system** — 複数の部品（サービス・キュー・ストレージ・ネットワーク）が同時に動いて成り立つ設計
 - **code** — 1つのアプリ・モジュールの中の設計判断。状態の置き場所、分割、API・型の形、ライブラリ・フレームワークの採用など
@@ -29,4 +31,5 @@ AI は頼まれるまで模範解答を書かない。
 
 - 技術そのもの（Redis・PostgreSQL の仕組みなど）の解説は concepts リポジトリの `knowledge/` にある
 - 発表資料（pptx）は頼んだときだけ、題材フォルダの `deliverables/` に作る。重いので Git 管理しない（`.gitignore`）
-- `just lint` で置き方の規約を検査する。`just mermaid` で Mermaid 図を検査する
+- `just lint` で置き方の規約を検査する。`just index` で一覧を作り直す。`just mermaid` で Mermaid 図を検査する
+- 新しいお題・読み物を design だけで書くときは `practice/inbox/`・`reading/inbox/` に置く。分野・単元への登録は engineer-learn のルートで行う

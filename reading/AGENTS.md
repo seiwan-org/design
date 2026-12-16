@@ -8,8 +8,9 @@
 
 ```text
 reading/
-├── README.md                    # 一覧（規模ごとの節に、題材・一言・派生）
-└── {scale}/                     # 規模。system か code
+├── README.md                    # 一覧（`just index` で生成。分野・単元ごとに、題材・一言・規模・派生）
+├── inbox/                       # 正本に未登録の題材の仮置き場（inbox/README.md）
+└── {分野}/{単元}/               # 正本 curriculum.yaml の分野・単元
     └── {slug}/                  # 英小文字のケバブケース
         ├── README.md            # frontmatter・題材の一言・目次
         ├── 01-design.md         # 完成した設計の本文。分けるときは NN-{名前}.md で続ける
@@ -21,12 +22,13 @@ reading/
         └── deliverables/        # 発表資料（marp-deck スキル）。Git 管理しない（`.gitignore`）
 ```
 
-- 規模のフォルダは最初の題材を置くときに作る。slug は system と code をまたいで一意にする。練習のお題から昇格した題材は、元のお題（`practice/{scale}/{slug}.md`）と同じ規模・slug にする。
-- `code/` の読み物の書式（`{軸}.md` の派生など、上の木は system を前提にしている）は、最初の題材を作るときに決めてここに書く。
+- 置く位置（分野・単元）と規模（`scale`）は正本（ルートの engineer-learn の `learning/curriculum.yaml`）で決める（[AGENTS.md](../AGENTS.md)「階層（分野 > 単元 > トピック）と正本」）。題材を足すときは正本にトピックを足すか、同じ slug のお題のトピックの `materials` に `reading` を足して `just sync` してから置く。design だけを開いているときは `inbox/{slug}/` に置く。
+- slug は design 全体で一意にする。練習のお題から昇格した題材は、元のお題（`practice/{分野}/{単元}/{slug}.md`）と同じ分野・単元・slug にする。
+- `code` 規模の読み物の書式（`{軸}.md` の派生など、上の木は system を前提にしている）は、最初の題材を作るときに決めてここに書く。
 - フォルダに置けるのは上の名前だけ。`decisions/`・`QA.md`・派生・`img/`・`deliverables/` は必要になってから作る。
 - `deliverables/` は重いので Git 管理しない（`.gitignore`）。README の目次などからリンクしない。理由: ほかの人の環境ではリンク切れになる。
 - 挿絵は本文から `![画像の役割を1文で](img/{名前}.webp)` で載せる。決まりは [answers/AGENTS.md](../answers/AGENTS.md)「挿絵」と同じ（既定は作らない、設計の要点を思い出せる絵だけ、構造は Mermaid、文字を描かせない、`.webp`・圧縮 `.jpg`、サイドカー `.json`・縮小版はコミットしない）。
-- 題材を足したら [README.md](README.md) の一覧の、該当する規模の節に1行足す。
+- 一覧（[README.md](README.md)）は `just index` が正本の生成コピーから作る。手で書かない。
 
 ## README.md
 
