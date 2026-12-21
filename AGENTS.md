@@ -19,7 +19,7 @@
 
 `reading/`・`practice/`・`answers/` は、中を `{分野}/{単元}/{slug}` の3段で分ける（例: `reading/data/consistency/live-ticket-sales/`・`practice/data/consistency/live-ticket-sales.md`・`answers/data/consistency/live-ticket-sales/`）。同じ slug の読み物とお題は1つのトピックで、同じ `{分野}/{単元}` に置く。
 
-- 分野・単元・トピックとその並び順（＝推奨の学習順）・前提（`requires`）の正本は、親リポジトリ engineer-learn のルートの `learning/curriculum.yaml`。このリポジトリの [curriculum.yaml](curriculum.yaml) はその生成コピーで、手で直さない。理由: concepts の解説とまたいだ前提を1か所で持ち、学習記録とつなぐため。
+- 分野・単元・トピックとその並び順（＝推奨の学習順）・前提（`requires`）の正本は、親リポジトリ engineer-learn のルートの `learning/curriculum.yaml`。このリポジトリの [curriculum.yaml](curriculum.yaml) はその生成コピーで、手で直さない。理由: concepts の解説とまたいだ前提を1か所で持つため。
 - トピックの追加・移動・名前変更は、ルート（engineer-learn）で正本を直して `just sync` → design で `git mv`・`just index`。
 - design だけを開いていて正本を直せないときは、新しいお題を `practice/inbox/{slug}.md`、新しい読み物を `reading/inbox/{slug}/` に置く（`just lint` は警告にとどめる）。登録はルートを開いたときに行う。
 - 一覧（`reading/README.md`・`practice/README.md`・`answers/README.md` のマーカー間）は `just index` が生成する。手で書かない。
